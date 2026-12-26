@@ -86,7 +86,7 @@ const dikey = () => innerWidth < innerHeight;
 function kamHedef(dt) {
   kam.t += dt; const t = kam.t, d = dikey(); let en = 14, enaz = 30; kam.hiz = 4;
   switch (kam.mod) {
-    case 'menu': kam.hp.set(Math.sin(t * .16) * 1.5 + (d ? .1 : -1.3), 1.05 + Math.sin(t * .11) * .15, 11.9); kam.hl.set(d ? .1 : -.95, d ? 1.02 : 1.2, 7.5); en = 8; enaz = 32; break;
+    case 'menu': kam.hp.set(Math.sin(t * .16) * 1.5 + (d ? .1 : -1.3), 1.05 + Math.sin(t * .11) * .15, 11.9); kam.hl.set(d ? .1 : -.95, d ? 1.34 : 1.2, 7.5); en = 8; enaz = 32; break;
     case 'tanitim': { const k = t / 6; kam.hp.set(-26 + 40 * k, 13 - 8 * k, 42 - 18 * k); kam.hl.set(0, 5 - 3 * k, -4); en = 12; enaz = 44; kam.hiz = 2.4; break; }
     case 'sut': kam.hp.set(-.15, 2.05, 19.3); kam.hl.set(-.05, 1.35, 0); en = 12.7; enaz = 27; kam.hiz = 5; break;
     case 'takip': kam.hp.set(.1, 1.95, 17.6); kam.hl.set(top.p.x * .3, 1.25 + top.p.y * .15, 0); en = 12.6; enaz = 27; kam.hiz = 4; break;

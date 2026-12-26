@@ -1,3 +1,5 @@
+<img src="logo/logo.svg" alt="Son Vuruş" width="420">
+
 # Son Vuruş
 Tarayıcıda çalışan 3B penaltı oyunu. Kurulum gerekmez: bu klasörü GitHub Pages'e olduğu gibi yükle.
 
