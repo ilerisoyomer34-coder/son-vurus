@@ -1,0 +1,1692 @@
+{
+ "takimlar": [
+  {
+   "ad": "Boğaz Yıldızları",
+   "kisaltma": "BYZ",
+   "dizilis": "4-3-3",
+   "guc": 83,
+   "forma": {
+    "ana": "#0B2A6F",
+    "ikinci": "#F2C230"
+   },
+   "oyuncular": [
+    {
+     "id": "BYZ-1",
+     "no": 1,
+     "ad": "Tuna Karabey",
+     "mevki": "KL",
+     "genel": 85,
+     "yildiz": false,
+     "boyCm": 194,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 58,
+      "sut": 50,
+      "pas": 75,
+      "topSurme": 60,
+      "savunma": 52,
+      "fizik": 90,
+      "kalecilik": 87
+     }
+    },
+    {
+     "id": "BYZ-2",
+     "no": 2,
+     "ad": "Mert Solmazer",
+     "mevki": "SĞB",
+     "genel": 80,
+     "yildiz": false,
+     "boyCm": 172,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 86,
+      "sut": 64,
+      "pas": 77,
+      "topSurme": 78,
+      "savunma": 81,
+      "fizik": 80
+     }
+    },
+    {
+     "id": "BYZ-4",
+     "no": 4,
+     "ad": "Baran Taşkıran",
+     "mevki": "STP",
+     "genel": 86,
+     "yildiz": false,
+     "boyCm": 196,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 77,
+      "sut": 61,
+      "pas": 81,
+      "topSurme": 71,
+      "savunma": 89,
+      "fizik": 94
+     }
+    },
+    {
+     "id": "BYZ-5",
+     "no": 5,
+     "ad": "Ilgaz Demirkol",
+     "mevki": "STP",
+     "genel": 80,
+     "yildiz": false,
+     "boyCm": 194,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 75,
+      "sut": 53,
+      "pas": 74,
+      "topSurme": 65,
+      "savunma": 83,
+      "fizik": 83
+     }
+    },
+    {
+     "id": "BYZ-3",
+     "no": 3,
+     "ad": "Efe Yalınkaya",
+     "mevki": "SLB",
+     "genel": 84,
+     "yildiz": false,
+     "boyCm": 187,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 89,
+      "sut": 68,
+      "pas": 85,
+      "topSurme": 82,
+      "savunma": 86,
+      "fizik": 83
+     }
+    },
+    {
+     "id": "BYZ-6",
+     "no": 6,
+     "ad": "Kaan Uluçay",
+     "mevki": "DOS",
+     "genel": 82,
+     "yildiz": false,
+     "boyCm": 173,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 75,
+      "sut": 75,
+      "pas": 86,
+      "topSurme": 83,
+      "savunma": 83,
+      "fizik": 84
+     }
+    },
+    {
+     "id": "BYZ-8",
+     "no": 8,
+     "ad": "Doruk Savaşan",
+     "mevki": "MOS",
+     "genel": 81,
+     "yildiz": false,
+     "boyCm": 187,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 82,
+      "sut": 78,
+      "pas": 86,
+      "topSurme": 82,
+      "savunma": 74,
+      "fizik": 83
+     }
+    },
+    {
+     "id": "BYZ-10",
+     "no": 10,
+     "ad": "Alp Erensoy",
+     "mevki": "MOS",
+     "genel": 85,
+     "yildiz": false,
+     "boyCm": 175,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 85,
+      "sut": 86,
+      "pas": 89,
+      "topSurme": 87,
+      "savunma": 77,
+      "fizik": 83
+     }
+    },
+    {
+     "id": "BYZ-7",
+     "no": 7,
+     "ad": "Rüzgar Tekinalp",
+     "mevki": "SĞK",
+     "genel": 83,
+     "yildiz": false,
+     "boyCm": 184,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 88,
+      "sut": 86,
+      "pas": 82,
+      "topSurme": 90,
+      "savunma": 51,
+      "fizik": 74
+     }
+    },
+    {
+     "id": "BYZ-11",
+     "no": 11,
+     "ad": "Sarp Akıncıoğlu",
+     "mevki": "SLK",
+     "genel": 81,
+     "yildiz": false,
+     "boyCm": 174,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 86,
+      "sut": 84,
+      "pas": 81,
+      "topSurme": 85,
+      "savunma": 52,
+      "fizik": 72
+     }
+    },
+    {
+     "id": "BYZ-9",
+     "no": 9,
+     "ad": "Yağız Bozdağlı",
+     "mevki": "SF",
+     "genel": 89,
+     "yildiz": true,
+     "boyCm": 180,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 90,
+      "sut": 97,
+      "pas": 80,
+      "topSurme": 94,
+      "savunma": 52,
+      "fizik": 92
+     }
+    }
+   ]
+  },
+  {
+   "ad": "Karadeniz Fırtına",
+   "kisaltma": "KRF",
+   "dizilis": "4-4-2",
+   "guc": 81,
+   "forma": {
+    "ana": "#0F6B4F",
+    "ikinci": "#FFFFFF"
+   },
+   "oyuncular": [
+    {
+     "id": "KRF-1",
+     "no": 1,
+     "ad": "Temel Horonlu",
+     "mevki": "KL",
+     "genel": 81,
+     "yildiz": false,
+     "boyCm": 187,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 57,
+      "sut": 46,
+      "pas": 70,
+      "topSurme": 62,
+      "savunma": 51,
+      "fizik": 80,
+      "kalecilik": 83
+     }
+    },
+    {
+     "id": "KRF-2",
+     "no": 2,
+     "ad": "Yunus Çaykaralı",
+     "mevki": "SĞB",
+     "genel": 83,
+     "yildiz": false,
+     "boyCm": 179,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 90,
+      "sut": 71,
+      "pas": 80,
+      "topSurme": 81,
+      "savunma": 86,
+      "fizik": 85
+     }
+    },
+    {
+     "id": "KRF-4",
+     "no": 4,
+     "ad": "Bora Kalafatoğlu",
+     "mevki": "STP",
+     "genel": 83,
+     "yildiz": false,
+     "boyCm": 193,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 76,
+      "sut": 57,
+      "pas": 77,
+      "topSurme": 73,
+      "savunma": 87,
+      "fizik": 86
+     }
+    },
+    {
+     "id": "KRF-5",
+     "no": 5,
+     "ad": "Hızır Dereoğlu",
+     "mevki": "STP",
+     "genel": 77,
+     "yildiz": false,
+     "boyCm": 189,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 71,
+      "sut": 46,
+      "pas": 69,
+      "topSurme": 68,
+      "savunma": 81,
+      "fizik": 81
+     }
+    },
+    {
+     "id": "KRF-3",
+     "no": 3,
+     "ad": "Kıvanç Yaylacı",
+     "mevki": "SLB",
+     "genel": 83,
+     "yildiz": false,
+     "boyCm": 174,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 85,
+      "sut": 67,
+      "pas": 83,
+      "topSurme": 84,
+      "savunma": 85,
+      "fizik": 82
+     }
+    },
+    {
+     "id": "KRF-7",
+     "no": 7,
+     "ad": "Poyraz Hemşinli",
+     "mevki": "SĞO",
+     "genel": 82,
+     "yildiz": false,
+     "boyCm": 182,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 90,
+      "sut": 83,
+      "pas": 83,
+      "topSurme": 88,
+      "savunma": 68,
+      "fizik": 76
+     }
+    },
+    {
+     "id": "KRF-6",
+     "no": 6,
+     "ad": "İdris Kayalıoğlu",
+     "mevki": "MOS",
+     "genel": 78,
+     "yildiz": false,
+     "boyCm": 170,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 75,
+      "sut": 76,
+      "pas": 80,
+      "topSurme": 79,
+      "savunma": 73,
+      "fizik": 76
+     }
+    },
+    {
+     "id": "KRF-8",
+     "no": 8,
+     "ad": "Selim Fındıkçı",
+     "mevki": "MOS",
+     "genel": 78,
+     "yildiz": false,
+     "boyCm": 181,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 77,
+      "sut": 77,
+      "pas": 79,
+      "topSurme": 79,
+      "savunma": 71,
+      "fizik": 79
+     }
+    },
+    {
+     "id": "KRF-11",
+     "no": 11,
+     "ad": "Cihan Dalgakıran",
+     "mevki": "SLO",
+     "genel": 81,
+     "yildiz": false,
+     "boyCm": 171,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 84,
+      "sut": 83,
+      "pas": 86,
+      "topSurme": 86,
+      "savunma": 68,
+      "fizik": 78
+     }
+    },
+    {
+     "id": "KRF-9",
+     "no": 9,
+     "ad": "Tufan Reisoğlu",
+     "mevki": "SF",
+     "genel": 85,
+     "yildiz": true,
+     "boyCm": 182,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 89,
+      "sut": 91,
+      "pas": 79,
+      "topSurme": 84,
+      "savunma": 47,
+      "fizik": 89
+     }
+    },
+    {
+     "id": "KRF-10",
+     "no": 10,
+     "ad": "Oğuzhan Sisli",
+     "mevki": "SF",
+     "genel": 77,
+     "yildiz": false,
+     "boyCm": 171,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 79,
+      "sut": 83,
+      "pas": 69,
+      "topSurme": 76,
+      "savunma": 38,
+      "fizik": 80
+     }
+    }
+   ]
+  },
+  {
+   "ad": "Anadolu Bozkurt",
+   "kisaltma": "ABK",
+   "dizilis": "4-2-3-1",
+   "guc": 82,
+   "forma": {
+    "ana": "#5A5F66",
+    "ikinci": "#E5532D"
+   },
+   "oyuncular": [
+    {
+     "id": "ABK-1",
+     "no": 1,
+     "ad": "Alparslan Kayabaş",
+     "mevki": "KL",
+     "genel": 79,
+     "yildiz": false,
+     "boyCm": 189,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 55,
+      "sut": 41,
+      "pas": 66,
+      "topSurme": 58,
+      "savunma": 46,
+      "fizik": 78,
+      "kalecilik": 81
+     }
+    },
+    {
+     "id": "ABK-2",
+     "no": 2,
+     "ad": "Çağrı Bozkıroğlu",
+     "mevki": "SĞB",
+     "genel": 79,
+     "yildiz": false,
+     "boyCm": 173,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 86,
+      "sut": 64,
+      "pas": 78,
+      "topSurme": 81,
+      "savunma": 79,
+      "fizik": 79
+     }
+    },
+    {
+     "id": "ABK-4",
+     "no": 4,
+     "ad": "Göktürk Sarıtaş",
+     "mevki": "STP",
+     "genel": 84,
+     "yildiz": false,
+     "boyCm": 187,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 78,
+      "sut": 56,
+      "pas": 78,
+      "topSurme": 71,
+      "savunma": 86,
+      "fizik": 88
+     }
+    },
+    {
+     "id": "ABK-5",
+     "no": 5,
+     "ad": "Timur Kargıncı",
+     "mevki": "STP",
+     "genel": 81,
+     "yildiz": false,
+     "boyCm": 189,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 75,
+      "sut": 56,
+      "pas": 77,
+      "topSurme": 67,
+      "savunma": 87,
+      "fizik": 84
+     }
+    },
+    {
+     "id": "ABK-3",
+     "no": 3,
+     "ad": "Batuhan Ovalı",
+     "mevki": "SLB",
+     "genel": 82,
+     "yildiz": false,
+     "boyCm": 179,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 85,
+      "sut": 70,
+      "pas": 83,
+      "topSurme": 80,
+      "savunma": 86,
+      "fizik": 83
+     }
+    },
+    {
+     "id": "ABK-6",
+     "no": 6,
+     "ad": "Kürşat Demirelli",
+     "mevki": "DOS",
+     "genel": 78,
+     "yildiz": false,
+     "boyCm": 181,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 76,
+      "sut": 73,
+      "pas": 80,
+      "topSurme": 78,
+      "savunma": 80,
+      "fizik": 79
+     }
+    },
+    {
+     "id": "ABK-8",
+     "no": 8,
+     "ad": "Metehan Yurtçu",
+     "mevki": "DOS",
+     "genel": 82,
+     "yildiz": false,
+     "boyCm": 176,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 80,
+      "sut": 72,
+      "pas": 86,
+      "topSurme": 84,
+      "savunma": 88,
+      "fizik": 88
+     }
+    },
+    {
+     "id": "ABK-7",
+     "no": 7,
+     "ad": "Tolga Atlıhan",
+     "mevki": "SĞK",
+     "genel": 83,
+     "yildiz": false,
+     "boyCm": 181,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 93,
+      "sut": 88,
+      "pas": 81,
+      "topSurme": 87,
+      "savunma": 52,
+      "fizik": 75
+     }
+    },
+    {
+     "id": "ABK-10",
+     "no": 10,
+     "ad": "Aybars Güneşli",
+     "mevki": "OOS",
+     "genel": 86,
+     "yildiz": true,
+     "boyCm": 181,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 90,
+      "sut": 88,
+      "pas": 91,
+      "topSurme": 90,
+      "savunma": 62,
+      "fizik": 81
+     }
+    },
+    {
+     "id": "ABK-11",
+     "no": 11,
+     "ad": "Berkay Tozkoparan",
+     "mevki": "SLK",
+     "genel": 82,
+     "yildiz": false,
+     "boyCm": 176,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 89,
+      "sut": 81,
+      "pas": 80,
+      "topSurme": 85,
+      "savunma": 48,
+      "fizik": 74
+     }
+    },
+    {
+     "id": "ABK-9",
+     "no": 9,
+     "ad": "Bumin Kılıçaslanlı",
+     "mevki": "SF",
+     "genel": 84,
+     "yildiz": false,
+     "boyCm": 181,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 89,
+      "sut": 91,
+      "pas": 81,
+      "topSurme": 83,
+      "savunma": 46,
+      "fizik": 88
+     }
+    }
+   ]
+  },
+  {
+   "ad": "Ege Dalgası",
+   "kisaltma": "EGD",
+   "dizilis": "4-3-3",
+   "guc": 78,
+   "forma": {
+    "ana": "#19A7CE",
+    "ikinci": "#FFFFFF"
+   },
+   "oyuncular": [
+    {
+     "id": "EGD-1",
+     "no": 1,
+     "ad": "Deniz Zeytinci",
+     "mevki": "KL",
+     "genel": 76,
+     "yildiz": false,
+     "boyCm": 189,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 54,
+      "sut": 43,
+      "pas": 61,
+      "topSurme": 54,
+      "savunma": 49,
+      "fizik": 80,
+      "kalecilik": 78
+     }
+    },
+    {
+     "id": "EGD-2",
+     "no": 2,
+     "ad": "Onat İncirlioğlu",
+     "mevki": "SĞB",
+     "genel": 77,
+     "yildiz": false,
+     "boyCm": 182,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 82,
+      "sut": 66,
+      "pas": 79,
+      "topSurme": 77,
+      "savunma": 75,
+      "fizik": 80
+     }
+    },
+    {
+     "id": "EGD-4",
+     "no": 4,
+     "ad": "Mavi Kordonlu",
+     "mevki": "STP",
+     "genel": 76,
+     "yildiz": false,
+     "boyCm": 195,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 72,
+      "sut": 46,
+      "pas": 68,
+      "topSurme": 62,
+      "savunma": 78,
+      "fizik": 80
+     }
+    },
+    {
+     "id": "EGD-5",
+     "no": 5,
+     "ad": "Ege Bağcılar",
+     "mevki": "STP",
+     "genel": 77,
+     "yildiz": false,
+     "boyCm": 188,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 72,
+      "sut": 52,
+      "pas": 72,
+      "topSurme": 65,
+      "savunma": 84,
+      "fizik": 82
+     }
+    },
+    {
+     "id": "EGD-3",
+     "no": 3,
+     "ad": "Kuzey Limanoğlu",
+     "mevki": "SLB",
+     "genel": 77,
+     "yildiz": false,
+     "boyCm": 186,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 79,
+      "sut": 60,
+      "pas": 80,
+      "topSurme": 80,
+      "savunma": 80,
+      "fizik": 74
+     }
+    },
+    {
+     "id": "EGD-6",
+     "no": 6,
+     "ad": "Arel Körfezci",
+     "mevki": "DOS",
+     "genel": 77,
+     "yildiz": false,
+     "boyCm": 170,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 73,
+      "sut": 72,
+      "pas": 78,
+      "topSurme": 79,
+      "savunma": 83,
+      "fizik": 78
+     }
+    },
+    {
+     "id": "EGD-8",
+     "no": 8,
+     "ad": "Atlas Çeşmeli",
+     "mevki": "MOS",
+     "genel": 79,
+     "yildiz": false,
+     "boyCm": 187,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 80,
+      "sut": 77,
+      "pas": 86,
+      "topSurme": 83,
+      "savunma": 71,
+      "fizik": 78
+     }
+    },
+    {
+     "id": "EGD-10",
+     "no": 10,
+     "ad": "Yaman İmbatlı",
+     "mevki": "MOS",
+     "genel": 84,
+     "yildiz": true,
+     "boyCm": 186,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 81,
+      "sut": 86,
+      "pas": 87,
+      "topSurme": 87,
+      "savunma": 79,
+      "fizik": 85
+     }
+    },
+    {
+     "id": "EGD-7",
+     "no": 7,
+     "ad": "Can Meltemoğlu",
+     "mevki": "SĞK",
+     "genel": 77,
+     "yildiz": false,
+     "boyCm": 184,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 86,
+      "sut": 77,
+      "pas": 78,
+      "topSurme": 84,
+      "savunma": 42,
+      "fizik": 72
+     }
+    },
+    {
+     "id": "EGD-11",
+     "no": 11,
+     "ad": "Ayaz Pamukçu",
+     "mevki": "SLK",
+     "genel": 75,
+     "yildiz": false,
+     "boyCm": 173,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 86,
+      "sut": 80,
+      "pas": 73,
+      "topSurme": 79,
+      "savunma": 41,
+      "fizik": 67
+     }
+    },
+    {
+     "id": "EGD-9",
+     "no": 9,
+     "ad": "Koray Yelkenci",
+     "mevki": "SF",
+     "genel": 80,
+     "yildiz": false,
+     "boyCm": 173,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 86,
+      "sut": 87,
+      "pas": 75,
+      "topSurme": 83,
+      "savunma": 42,
+      "fizik": 85
+     }
+    }
+   ]
+  },
+  {
+   "ad": "Rio Tucano",
+   "kisaltma": "RTC",
+   "dizilis": "4-3-3",
+   "guc": 84,
+   "forma": {
+    "ana": "#1E9E3E",
+    "ikinci": "#FFD91A"
+   },
+   "oyuncular": [
+    {
+     "id": "RTC-1",
+     "no": 1,
+     "ad": "Danilo Pedrazza",
+     "mevki": "KL",
+     "genel": 81,
+     "yildiz": false,
+     "boyCm": 194,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 54,
+      "sut": 44,
+      "pas": 68,
+      "topSurme": 56,
+      "savunma": 54,
+      "fizik": 80,
+      "kalecilik": 83
+     }
+    },
+    {
+     "id": "RTC-2",
+     "no": 2,
+     "ad": "Juninho Caldeira",
+     "mevki": "SĞB",
+     "genel": 81,
+     "yildiz": false,
+     "boyCm": 186,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 89,
+      "sut": 64,
+      "pas": 81,
+      "topSurme": 81,
+      "savunma": 83,
+      "fizik": 82
+     }
+    },
+    {
+     "id": "RTC-4",
+     "no": 4,
+     "ad": "Everton Salvatto",
+     "mevki": "STP",
+     "genel": 85,
+     "yildiz": false,
+     "boyCm": 189,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 79,
+      "sut": 58,
+      "pas": 80,
+      "topSurme": 76,
+      "savunma": 90,
+      "fizik": 92
+     }
+    },
+    {
+     "id": "RTC-5",
+     "no": 5,
+     "ad": "Thiagão Moreno",
+     "mevki": "STP",
+     "genel": 85,
+     "yildiz": false,
+     "boyCm": 187,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 80,
+      "sut": 55,
+      "pas": 82,
+      "topSurme": 73,
+      "savunma": 88,
+      "fizik": 91
+     }
+    },
+    {
+     "id": "RTC-3",
+     "no": 3,
+     "ad": "Wesley Brandura",
+     "mevki": "SLB",
+     "genel": 86,
+     "yildiz": false,
+     "boyCm": 179,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 88,
+      "sut": 74,
+      "pas": 84,
+      "topSurme": 87,
+      "savunma": 84,
+      "fizik": 84
+     }
+    },
+    {
+     "id": "RTC-6",
+     "no": 6,
+     "ad": "Caio Ventania",
+     "mevki": "DOS",
+     "genel": 82,
+     "yildiz": false,
+     "boyCm": 174,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 81,
+      "sut": 72,
+      "pas": 87,
+      "topSurme": 83,
+      "savunma": 87,
+      "fizik": 84
+     }
+    },
+    {
+     "id": "RTC-8",
+     "no": 8,
+     "ad": "Raí Montebelo",
+     "mevki": "MOS",
+     "genel": 83,
+     "yildiz": false,
+     "boyCm": 175,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 83,
+      "sut": 81,
+      "pas": 89,
+      "topSurme": 83,
+      "savunma": 76,
+      "fizik": 83
+     }
+    },
+    {
+     "id": "RTC-10",
+     "no": 10,
+     "ad": "Lucas Ferrazinho",
+     "mevki": "MOS",
+     "genel": 84,
+     "yildiz": false,
+     "boyCm": 183,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 82,
+      "sut": 86,
+      "pas": 88,
+      "topSurme": 88,
+      "savunma": 77,
+      "fizik": 83
+     }
+    },
+    {
+     "id": "RTC-7",
+     "no": 7,
+     "ad": "Zequinha Duarte",
+     "mevki": "SĞK",
+     "genel": 90,
+     "yildiz": true,
+     "boyCm": 184,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 95,
+      "sut": 94,
+      "pas": 89,
+      "topSurme": 93,
+      "savunma": 57,
+      "fizik": 83
+     }
+    },
+    {
+     "id": "RTC-11",
+     "no": 11,
+     "ad": "Neto Palmares",
+     "mevki": "SLK",
+     "genel": 81,
+     "yildiz": false,
+     "boyCm": 172,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 89,
+      "sut": 82,
+      "pas": 82,
+      "topSurme": 88,
+      "savunma": 48,
+      "fizik": 74
+     }
+    },
+    {
+     "id": "RTC-9",
+     "no": 9,
+     "ad": "Dodô Vilarinho",
+     "mevki": "SF",
+     "genel": 84,
+     "yildiz": false,
+     "boyCm": 175,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 85,
+      "sut": 87,
+      "pas": 77,
+      "topSurme": 85,
+      "savunma": 43,
+      "fizik": 89
+     }
+    }
+   ]
+  },
+  {
+   "ad": "Northgate United",
+   "kisaltma": "NGU",
+   "dizilis": "4-4-2",
+   "guc": 83,
+   "forma": {
+    "ana": "#B3122B",
+    "ikinci": "#FFFFFF"
+   },
+   "oyuncular": [
+    {
+     "id": "NGU-1",
+     "no": 1,
+     "ad": "Callum Harrowby",
+     "mevki": "KL",
+     "genel": 81,
+     "yildiz": false,
+     "boyCm": 192,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 59,
+      "sut": 46,
+      "pas": 72,
+      "topSurme": 61,
+      "savunma": 54,
+      "fizik": 82,
+      "kalecilik": 83
+     }
+    },
+    {
+     "id": "NGU-2",
+     "no": 2,
+     "ad": "Jamie Thornwick",
+     "mevki": "SĞB",
+     "genel": 86,
+     "yildiz": false,
+     "boyCm": 175,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 93,
+      "sut": 71,
+      "pas": 83,
+      "topSurme": 86,
+      "savunma": 84,
+      "fizik": 89
+     }
+    },
+    {
+     "id": "NGU-4",
+     "no": 4,
+     "ad": "Declan Ashcombe",
+     "mevki": "STP",
+     "genel": 80,
+     "yildiz": false,
+     "boyCm": 187,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 73,
+      "sut": 49,
+      "pas": 76,
+      "topSurme": 65,
+      "savunma": 88,
+      "fizik": 85
+     }
+    },
+    {
+     "id": "NGU-5",
+     "no": 5,
+     "ad": "Ross Kettering",
+     "mevki": "STP",
+     "genel": 82,
+     "yildiz": false,
+     "boyCm": 191,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 73,
+      "sut": 53,
+      "pas": 79,
+      "topSurme": 67,
+      "savunma": 87,
+      "fizik": 85
+     }
+    },
+    {
+     "id": "NGU-3",
+     "no": 3,
+     "ad": "Owen Marlbrook",
+     "mevki": "SLB",
+     "genel": 85,
+     "yildiz": false,
+     "boyCm": 177,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 89,
+      "sut": 72,
+      "pas": 83,
+      "topSurme": 83,
+      "savunma": 87,
+      "fizik": 87
+     }
+    },
+    {
+     "id": "NGU-7",
+     "no": 7,
+     "ad": "Tyler Bexfield",
+     "mevki": "SĞO",
+     "genel": 80,
+     "yildiz": false,
+     "boyCm": 179,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 83,
+      "sut": 79,
+      "pas": 79,
+      "topSurme": 82,
+      "savunma": 64,
+      "fizik": 74
+     }
+    },
+    {
+     "id": "NGU-6",
+     "no": 6,
+     "ad": "Harvey Coldwell",
+     "mevki": "MOS",
+     "genel": 82,
+     "yildiz": false,
+     "boyCm": 181,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 81,
+      "sut": 82,
+      "pas": 87,
+      "topSurme": 87,
+      "savunma": 73,
+      "fizik": 81
+     }
+    },
+    {
+     "id": "NGU-8",
+     "no": 8,
+     "ad": "Nathan Stirlock",
+     "mevki": "MOS",
+     "genel": 83,
+     "yildiz": false,
+     "boyCm": 176,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 80,
+      "sut": 80,
+      "pas": 84,
+      "topSurme": 88,
+      "savunma": 77,
+      "fizik": 84
+     }
+    },
+    {
+     "id": "NGU-11",
+     "no": 11,
+     "ad": "Reece Dunmoor",
+     "mevki": "SLO",
+     "genel": 82,
+     "yildiz": false,
+     "boyCm": 185,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 87,
+      "sut": 79,
+      "pas": 86,
+      "topSurme": 89,
+      "savunma": 70,
+      "fizik": 77
+     }
+    },
+    {
+     "id": "NGU-9",
+     "no": 9,
+     "ad": "Marcus Wexley",
+     "mevki": "SF",
+     "genel": 88,
+     "yildiz": true,
+     "boyCm": 176,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 93,
+      "sut": 93,
+      "pas": 84,
+      "topSurme": 88,
+      "savunma": 48,
+      "fizik": 89
+     }
+    },
+    {
+     "id": "NGU-10",
+     "no": 10,
+     "ad": "Alfie Brandreth",
+     "mevki": "SF",
+     "genel": 81,
+     "yildiz": false,
+     "boyCm": 172,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 85,
+      "sut": 86,
+      "pas": 72,
+      "topSurme": 86,
+      "savunma": 41,
+      "fizik": 80
+     }
+    }
+   ]
+  },
+  {
+   "ad": "Real Alcázar CF",
+   "kisaltma": "RAC",
+   "dizilis": "4-2-3-1",
+   "guc": 86,
+   "forma": {
+    "ana": "#FFFFFF",
+    "ikinci": "#6A3FA0"
+   },
+   "oyuncular": [
+    {
+     "id": "RAC-1",
+     "no": 1,
+     "ad": "Iker Valdecasas",
+     "mevki": "KL",
+     "genel": 86,
+     "yildiz": false,
+     "boyCm": 192,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 61,
+      "sut": 49,
+      "pas": 71,
+      "topSurme": 61,
+      "savunma": 58,
+      "fizik": 91,
+      "kalecilik": 88
+     }
+    },
+    {
+     "id": "RAC-2",
+     "no": 2,
+     "ad": "Rubén Montalvar",
+     "mevki": "SĞB",
+     "genel": 86,
+     "yildiz": false,
+     "boyCm": 175,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 92,
+      "sut": 70,
+      "pas": 88,
+      "topSurme": 86,
+      "savunma": 84,
+      "fizik": 86
+     }
+    },
+    {
+     "id": "RAC-4",
+     "no": 4,
+     "ad": "Sergi Castellmar",
+     "mevki": "STP",
+     "genel": 89,
+     "yildiz": false,
+     "boyCm": 189,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 80,
+      "sut": 60,
+      "pas": 82,
+      "topSurme": 76,
+      "savunma": 95,
+      "fizik": 94
+     }
+    },
+    {
+     "id": "RAC-5",
+     "no": 5,
+     "ad": "Gonzalo Ribalta",
+     "mevki": "STP",
+     "genel": 86,
+     "yildiz": false,
+     "boyCm": 187,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 78,
+      "sut": 57,
+      "pas": 78,
+      "topSurme": 71,
+      "savunma": 90,
+      "fizik": 92
+     }
+    },
+    {
+     "id": "RAC-3",
+     "no": 3,
+     "ad": "Hugo Peñalara",
+     "mevki": "SLB",
+     "genel": 85,
+     "yildiz": false,
+     "boyCm": 172,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 88,
+      "sut": 72,
+      "pas": 88,
+      "topSurme": 83,
+      "savunma": 83,
+      "fizik": 84
+     }
+    },
+    {
+     "id": "RAC-6",
+     "no": 6,
+     "ad": "Adrián Solarena",
+     "mevki": "DOS",
+     "genel": 84,
+     "yildiz": false,
+     "boyCm": 179,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 80,
+      "sut": 77,
+      "pas": 84,
+      "topSurme": 83,
+      "savunma": 84,
+      "fizik": 86
+     }
+    },
+    {
+     "id": "RAC-8",
+     "no": 8,
+     "ad": "Mateo Quiroga Luz",
+     "mevki": "DOS",
+     "genel": 83,
+     "yildiz": false,
+     "boyCm": 182,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 80,
+      "sut": 76,
+      "pas": 89,
+      "topSurme": 85,
+      "savunma": 84,
+      "fizik": 88
+     }
+    },
+    {
+     "id": "RAC-7",
+     "no": 7,
+     "ad": "Nico Belmarez",
+     "mevki": "SĞK",
+     "genel": 89,
+     "yildiz": false,
+     "boyCm": 171,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 95,
+      "sut": 90,
+      "pas": 91,
+      "topSurme": 96,
+      "savunma": 59,
+      "fizik": 79
+     }
+    },
+    {
+     "id": "RAC-10",
+     "no": 10,
+     "ad": "Leandro Vizcaro",
+     "mevki": "OOS",
+     "genel": 91,
+     "yildiz": true,
+     "boyCm": 186,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 94,
+      "sut": 96,
+      "pas": 97,
+      "topSurme": 97,
+      "savunma": 67,
+      "fizik": 85
+     }
+    },
+    {
+     "id": "RAC-11",
+     "no": 11,
+     "ad": "Izan Torreluna",
+     "mevki": "SLK",
+     "genel": 82,
+     "yildiz": false,
+     "boyCm": 177,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 93,
+      "sut": 86,
+      "pas": 83,
+      "topSurme": 91,
+      "savunma": 52,
+      "fizik": 76
+     }
+    },
+    {
+     "id": "RAC-9",
+     "no": 9,
+     "ad": "Álvaro Cienfuentes",
+     "mevki": "SF",
+     "genel": 82,
+     "yildiz": false,
+     "boyCm": 184,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 84,
+      "sut": 90,
+      "pas": 75,
+      "topSurme": 81,
+      "savunma": 44,
+      "fizik": 87
+     }
+    }
+   ]
+  },
+  {
+   "ad": "Dakar Lions",
+   "kisaltma": "DKL",
+   "dizilis": "4-3-3",
+   "guc": 83,
+   "forma": {
+    "ana": "#111111",
+    "ikinci": "#F28C1E"
+   },
+   "oyuncular": [
+    {
+     "id": "DKL-1",
+     "no": 1,
+     "ad": "Moussa Diarrane",
+     "mevki": "KL",
+     "genel": 78,
+     "yildiz": false,
+     "boyCm": 186,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 55,
+      "sut": 44,
+      "pas": 68,
+      "topSurme": 54,
+      "savunma": 48,
+      "fizik": 79,
+      "kalecilik": 80
+     }
+    },
+    {
+     "id": "DKL-2",
+     "no": 2,
+     "ad": "Cheikh Ndoumbé",
+     "mevki": "SĞB",
+     "genel": 79,
+     "yildiz": false,
+     "boyCm": 172,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 86,
+      "sut": 66,
+      "pas": 80,
+      "topSurme": 77,
+      "savunma": 82,
+      "fizik": 80
+     }
+    },
+    {
+     "id": "DKL-4",
+     "no": 4,
+     "ad": "Ibou Sarrati",
+     "mevki": "STP",
+     "genel": 85,
+     "yildiz": false,
+     "boyCm": 189,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 78,
+      "sut": 60,
+      "pas": 76,
+      "topSurme": 76,
+      "savunma": 89,
+      "fizik": 89
+     }
+    },
+    {
+     "id": "DKL-5",
+     "no": 5,
+     "ad": "Lamine Kouroula",
+     "mevki": "STP",
+     "genel": 85,
+     "yildiz": false,
+     "boyCm": 190,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 79,
+      "sut": 60,
+      "pas": 79,
+      "topSurme": 70,
+      "savunma": 90,
+      "fizik": 93
+     }
+    },
+    {
+     "id": "DKL-3",
+     "no": 3,
+     "ad": "Pape Gassamba",
+     "mevki": "SLB",
+     "genel": 81,
+     "yildiz": false,
+     "boyCm": 179,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 83,
+      "sut": 68,
+      "pas": 79,
+      "topSurme": 81,
+      "savunma": 81,
+      "fizik": 83
+     }
+    },
+    {
+     "id": "DKL-6",
+     "no": 6,
+     "ad": "Ousmane Tirera",
+     "mevki": "DOS",
+     "genel": 80,
+     "yildiz": false,
+     "boyCm": 173,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 73,
+      "sut": 72,
+      "pas": 80,
+      "topSurme": 79,
+      "savunma": 82,
+      "fizik": 85
+     }
+    },
+    {
+     "id": "DKL-8",
+     "no": 8,
+     "ad": "Amadou Balléne",
+     "mevki": "MOS",
+     "genel": 85,
+     "yildiz": false,
+     "boyCm": 184,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 84,
+      "sut": 87,
+      "pas": 90,
+      "topSurme": 87,
+      "savunma": 78,
+      "fizik": 85
+     }
+    },
+    {
+     "id": "DKL-10",
+     "no": 10,
+     "ad": "Seydou Camarou",
+     "mevki": "MOS",
+     "genel": 81,
+     "yildiz": false,
+     "boyCm": 172,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 80,
+      "sut": 78,
+      "pas": 85,
+      "topSurme": 81,
+      "savunma": 73,
+      "fizik": 81
+     }
+    },
+    {
+     "id": "DKL-7",
+     "no": 7,
+     "ad": "Babacar Fallou",
+     "mevki": "SĞK",
+     "genel": 85,
+     "yildiz": false,
+     "boyCm": 172,
+     "ayak": "sağ",
+     "ozellikler": {
+      "hiz": 92,
+      "sut": 87,
+      "pas": 83,
+      "topSurme": 89,
+      "savunma": 50,
+      "fizik": 78
+     }
+    },
+    {
+     "id": "DKL-11",
+     "no": 11,
+     "ad": "Modou Senghane",
+     "mevki": "SLK",
+     "genel": 82,
+     "yildiz": false,
+     "boyCm": 178,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 89,
+      "sut": 82,
+      "pas": 83,
+      "topSurme": 91,
+      "savunma": 52,
+      "fizik": 75
+     }
+    },
+    {
+     "id": "DKL-9",
+     "no": 9,
+     "ad": "Aliou Dembaré",
+     "mevki": "SF",
+     "genel": 87,
+     "yildiz": true,
+     "boyCm": 170,
+     "ayak": "sol",
+     "ozellikler": {
+      "hiz": 89,
+      "sut": 93,
+      "pas": 81,
+      "topSurme": 89,
+      "savunma": 46,
+      "fizik": 87
+     }
+    }
+   ]
+  }
+ ]
+}
