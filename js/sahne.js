@@ -111,7 +111,11 @@ export async function stadyumYukle() {
     if (o.name === 'Floodlight_glass') { projektor = o.material = new T.MeshBasicMaterial({ color: 0xffffff }); }
     if (o.name === 'Weathered_pale_concrete') o.material.color.set(0x5a5f68);
   });
-  stad.add(g.scene);
+  stad.add(g.scene); stad.updateMatrixWorld(true);
+  g.scene.traverse(o => { // modelin kendi kale destekleri bizim kaleyle çakışmasın
+    if (o.name !== 'White_painted_tubular_steel') return; const p = o.geometry.attributes.position, x = o.geometry.index, v = new T.Vector3(), ic = i => { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); return Math.abs(v.x) < 4.6 && v.z < .6 && v.z > -3.4 && v.y < 3.2; }, y = [], n = x ? x.count : p.count;
+    for (let i = 0; i < n; i += 3) { const q = [0, 1, 2].map(k => x ? x.getX(i + k) : i + k); if (!q.every(ic)) y.push(...q); } o.geometry.setIndex(y);
+  });
 }
 // projektör parlamaları
 const parlama = [];
@@ -187,12 +191,12 @@ export function ledYaz(parcalar) {
 }
 
 /* ---------- KALE VE FİLE ---------- */
-const kale = new T.Group(); sahne.add(kale);
+const kale = new T.Group(); sahne.add(kale); const DERIN = 2.05;
 {
   const m = new T.MeshPhysicalMaterial({ color: 0xf6f6f4, roughness: .3, clearcoat: .6 }), { en, boy, r } = KALE;
   const boru = (a, b, q = r) => { const A = new T.Vector3(...a), B = new T.Vector3(...b), o = new T.Mesh(new T.CylinderGeometry(q, q, A.distanceTo(B), 18), m); o.position.copy(A).lerp(B, .5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), B.sub(A).normalize()); o.castShadow = true; kale.add(o); };
   const e = en + r, y = boy + r; boru([-e, 0, 0], [-e, y + r, 0]); boru([e, 0, 0], [e, y + r, 0]); boru([-e, y, 0], [e, y, 0]);
-  for (const s of [-1, 1]) { boru([s * e, 0, -2.1], [s * e, 0, 0], .025); boru([s * (e + .02), y, 0], [s * (e + .02), y - .02, -.95], .022); } boru([-e, 0, -2.1], [e, 0, -2.1], .025);
+  const D = DERIN; for (const s of [-1, 1]) { boru([s * e, 0, -D], [s * e, .02, 0], .03); boru([s * e, 0, -D], [s * e, y + .03, -D], .034); boru([s * e, y, 0], [s * e, y, -D], .012); } boru([-e, 0, -D], [e, 0, -D], .03); // kutu kale: arka direkler ve taban
 }
 const fileC = tuval(64, 64); { const g = fileC.getContext('2d'); g.clearRect(0, 0, 64, 64); g.strokeStyle = '#fff'; g.lineWidth = 5.5; g.strokeRect(0, 0, 64, 64); }
 const fileD = doku(fileC); fileD.wrapS = fileD.wrapT = T.RepeatWrapping;
@@ -212,19 +216,23 @@ class Kumas {
     if (top && top.z < .3) this.uyku = 0; if (this.uyku > 90) return;
     for (let i = 0; i < s.length; i++) {
       if (s[i]) continue; const k = i * 3;
-      for (let c = 0; c < 3; c++) { const v = (p[k + c] - o[k + c]) * .968; o[k + c] = p[k + c]; p[k + c] += v + (r[k + c] - p[k + c]) * 14 * dt * dt * 3 + (c === 1 ? -3 * dt * dt : 0); en += Math.abs(v); }
+      for (let c = 0; c < 3; c++) { const v = (p[k + c] - o[k + c]) * .982; o[k + c] = p[k + c]; p[k + c] += v + (r[k + c] - p[k + c]) * 17 * dt * dt + (c === 1 ? -3 * dt * dt : 0); en += Math.abs(v); }
       if (top) { const x = p[k] - top.x, y = p[k + 1] - top.y, z = p[k + 2] - top.z, d = Math.hypot(x, y, z); if (d < R && d > 1e-4) { const q = (R - d) / d; p[k] += x * q; p[k + 1] += y * q; p[k + 2] += z * q; } }
     }
     for (let t = 0; t < 4; t++) for (const [a, b, l] of this.b) { const A = a * 3, B = b * 3; let x = p[B] - p[A], y = p[B + 1] - p[A + 1], z = p[B + 2] - p[A + 2]; const d = Math.hypot(x, y, z) || 1e-5; if (d < l) continue; const q = (d - l) / d, wa = s[a] ? 0 : s[b] ? 1 : .5, wb = s[b] ? 0 : s[a] ? 1 : .5; x *= q; y *= q; z *= q; p[A] += x * wa; p[A + 1] += y * wa; p[A + 2] += z * wa; p[B] -= x * wb; p[B + 1] -= y * wb; p[B + 2] -= z * wb; }
-    this.uyku = en < .02 ? this.uyku + 1 : 0; this.g.attributes.position.needsUpdate = true;
+    this.uyku = en < .025 ? this.uyku + 1 : 0; this.g.attributes.position.needsUpdate = true; if ((this.kr = !this.kr)) this.g.computeVertexNormals();
   }
 }
-const E = KALE.en + .05, Y = KALE.boy + .06, ust = .95, alt = 2.1, uz = Math.hypot(alt - ust, Y), topla = ust + uz;
-const profil = v => { const s = v * topla; if (s < ust) return [Y - .02 * s, -s]; const k = (s - ust) / uz; return [Y * (1 - k) + .01, -ust - (alt - ust) * k]; };
-const kumas = [new Kumas(38, 19, (u, v) => { const [y, z] = profil(v); return [-E + 2 * E * u, y, z]; }, (u, v) => v === 0 || v === 18 || u === 0 || u === 37, 62, 29)];
-for (const s of [-1, 1]) kumas.push(new Kumas(10, 13, (u, v) => { const y = Y * (1 - v), d = ust + (alt - ust) * v; return [s * E, y + .005, -d * u]; }, (u, v) => u === 0 || v === 0 || v === 12 || u === 9, 14, 20));
+const E = KALE.en + .05, Y = KALE.boy + .06, SARK = .34, topla = DERIN + Y;
+const sarkma = (x, z) => SARK * Math.max(0, 1 - (x / E) ** 2) * Math.sin(Math.PI * Math.min(1, Math.max(0, -z / DERIN)) * .92); // üst ağ ortada sarkar
+const kumas = [new Kumas(38, 22, (u, v) => { const x = -E + 2 * E * u, a = v * topla; if (a < DERIN) return [x, Y - sarkma(x, -a), -a]; const k = (a - DERIN) / Y, e = sarkma(x, -DERIN) * (1 - k); return [x, Y * (1 - k) - e + .01, -DERIN - .05 * Math.sin(Math.PI * k) * (1 - (x / E) ** 2)]; }, (u, v) => v === 0 || v === 21 || u === 0 || u === 37, 62, 38)];
+for (const s of [-1, 1]) kumas.push(new Kumas(10, 13, (u, v) => [s * E, Y * (1 - v) + .005, -DERIN * u], (u, v) => u === 0 || v === 0 || v === 12 || u === 9, 17, 21));
+// top ağa girince: vuruş noktasından yayılan dalga bütün fileyi sallar
+export const fileDalga = (p, v) => { const h = v.length() || 1, g = Math.min(1.15, h / 22); for (const k of kumas) { k.uyku = 0; for (let i = 0; i < k.s.length; i++) if (!k.s[i]) { const j = i * 3, m = (k.p[j] - p.x) ** 2 + (k.p[j + 1] - p.y) ** 2 + (k.p[j + 2] - p.z) ** 2, w = (Math.exp(-m / .5) * .12 + Math.exp(-m / 5) * .045) * g; k.o[j] -= v.x / h * w; k.o[j + 1] -= v.y / h * w * .6 - w * .1; k.o[j + 2] -= v.z / h * w; } } };
+export const fileSars = g => { for (const k of kumas) { k.uyku = 0; for (let i = 0; i < k.s.length; i++) if (!k.s[i]) { const f = Math.min(1, g) * .05; k.o[i * 3] += (Math.random() - .5) * f; k.o[i * 3 + 1] += (Math.random() - .5) * f; k.o[i * 3 + 2] += (Math.random() - .3) * f; } } };
 export const fileAdim = (dt, top) => { for (const k of kumas) k.adim(dt, top); };
-export const fileSinir = y => ust + (alt - ust) * (1 - Math.min(1, Math.max(0, y / Y)));
+export const fileSinir = () => DERIN;
+export const tavanSinir = (x, z) => KALE.boy - sarkma(x, z) * .85;
 
 /* ---------- YAĞMUR ---------- */
 const yagG = new T.InstancedBufferGeometry(); yagG.setAttribute('position', new T.BufferAttribute(new Float32Array([-.006, 0, 0, .006, 0, 0, 0, .55, 0]), 3));
