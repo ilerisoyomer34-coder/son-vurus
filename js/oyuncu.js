@@ -212,7 +212,8 @@ export class Kaleci extends Futbolcu {
 
 /* ---- sevinç ve üzüntü koreografileri ---- */
 const KOL = { // [üst kol, ön kol] göğse göre
-  acik: [[1, .22, .12], [1, .34, .1]], yumruk: [[.3, 1, .25], [.05, 1, .12]], gok: [[.35, 1, .1], [.12, 1, .05]], guc: [[1, .12, .15], [.12, 1, .1]], bas: [[.86, .34, .4], [-.8, .56, -.16]], asagi: [[.55, -1, .1], [.6, -1, .25]], yuz: [[.35, .1, .9], [-.75, .75, .25]]
+  acik: [[1, .22, .12], [1, .34, .1]], yumruk: [[.3, 1, .25], [.05, 1, .12]], gok: [[.35, 1, .1], [.12, 1, .05]], guc: [[1, .12, .15], [.12, 1, .1]], bas: [[.86, .34, .4], [-.8, .56, -.16]], asagi: [[.55, -1, .1], [.6, -1, .25]], yuz: [[.35, .1, .9], [-.75, .75, .25]],
+  kulak: [[.86, .22, .2], [-.5, .84, .12]], sus: [[.42, -.4, .72], [-.52, .8, .2]], kalp: [[.5, .12, .82], [-.72, .66, .12]], kavusuk: [[.34, -.84, .42], [-.93, .16, .34]], omuz: [[1, .2, .12], [.86, .2, .42]], ileri: [[.35, .25, .95], [.25, .35, .95]]
 };
 const iki = (ad, gir = .2, cik = 99) => (p, t, u, o) => { const w = yum(0, gir, t) * (1 - yum(cik, cik + .2, t)); if (w > .01) for (const s of 'LR') o.kol(p, s, ...KOL[ad], w); };
 const tek = (ad, gir, cik, pompa = 0) => (p, t, u, o) => { const w = yum(gir, gir + .16, t) * (1 - yum(cik, cik + .2, t)); if (w < .01) return; const k = pompa ? Math.abs(Math.sin(t * pompa)) : 1, a = KOL[ad]; o.kol(p, 'R', [a[0][0], a[0][1] * (.45 + .55 * k), a[0][2] + (1 - k) * .5], a[1], w); };
@@ -228,7 +229,22 @@ function dizCok(t) { // kaçırınca yere çöküş, eller yüzde
   return { p, g, ust: u, bas: eg(.2 + 1.05 * q), el, ayak, diz, taban, basik: 1 };
 }
 const kosu = (s, yon, kol) => ({ k: 'kos', don: true, s, hiz: .9, yon, donus: .55, gec: .3, ust: kol && iki(kol, .35) });
-export const SEVINC = { // yon: koşulan köşe (dünya açısı), kameraya dönüş = 0
+const sag = (ad, gir, cik) => (p, t, u, o) => { const w = yum(gir, gir + .2, t) * (1 - yum(cik, cik + .22, t)); if (w > .01) o.kol(p, 'R', ...KOL[ad], w); };
+const art = (...f) => (p, t, u, o) => f.forEach(q => q(p, t, u, o)); // üst üste el hareketi
+const opucuk = (p, t, u, o) => { const k = t % 1.5; for (const [s, g] of [['R', 0], ['L', .1]]) { const q = k - g, a = yum(0, .3, q) * (1 - yum(1.15, 1.4, q)); if (a > .01) { const f = yum(.45, .7, q), A = KOL.sus, B = KOL.acik, m = i => A[i].map((v, j) => v + (B[i][j] * .8 + (j === 2 ? .6 : .1) - v) * f); o.kol(p, s, m(0), m(1), a); } } };
+export const SEVINC = {
+  kulak: y => [kosu(.95, y), { k: 'bekle', yon: .35, donus: .4, s: 1.9, gec: .3, ust: sag('kulak', .15, 1.75) }, { k: 'sevinc2', yon: 0, s: 2.6, gec: .3, ust: tek('yumruk', .1, 2.2, 7) }],
+  sus: y => [kosu(.8, y), { k: 'yuru', don: true, yon: .3, donus: .4, s: 1.8, gec: .3, hiz: .8, ust: sag('sus', .1, 1.7) }, { k: 'bekle', yon: 0, s: 2.4, gec: .3, ust: iki('kavusuk', .3) }],
+  kalp: y => [kosu(.7, y), { k: 'bekle', yon: 0, s: 2.2, gec: .3, ust: iki('kalp', .3, 2) }, { k: 'bekle2', yon: 0, s: 3, gec: .2, ust: opucuk }],
+  buz: y => [kosu(.8, y), { k: 'sicra', a: .62, s: 1.3, yon: 0, donus: .4, gec: .2 }, { k: 'bekle', yon: 0, s: 3.4, gec: .25, ust: iki('kavusuk', .22) }],
+  kazak: y => [kosu(.45, y), { k: 'kazak', yon: 0, donus: .4, s: 5.6, gec: .3 }],
+  ayyuruyus: y => [kosu(.6, y), { k: 'geri', yon: -y, donus: .3, gec: .28, s: 3 }, { k: 'bekle', yon: 0, s: 2.2, gec: .3, ust: tek('gok', .1, 2) }],
+  breyk: y => [kosu(.35, y), { k: 'breyk', s: 3.4, gec: .28 }, { k: 'kalkS', a: .9, hiz: 1.7, s: 3.2, gec: .45 }, { k: 'sevinc4', yon: 0, s: 2, gec: .3 }],
+  makarena: y => [kosu(.35, y), { k: 'makarena', yon: 0, donus: .4, s: 5.8, hiz: 1.15, gec: .3 }],
+  tavuk: y => [kosu(.35, y), { k: 'tavuk', yon: 0, donus: .4, s: 4.6, gec: .3 }],
+  yagmurda: y => [{ k: 'yagmurda', yon: y, donus: .5, s: 5.4, gec: .35 }],
+  kanat: y => [{ k: 'kanat', yon: y, donus: .5, gec: .25, ust: iki('acik', .3) }, { poz: dizKay, s: 3.1, gec: .16, kayma: true }],
+ // yon: koşulan köşe (dünya açısı), kameraya dönüş = 0
   ucak: y => [kosu(.55, y), { k: 'ucak', a: .75, s: 3.5, gec: .3 }, { k: 'sevinc2', yon: 0, s: 2.6, gec: .35, ust: tek('gok', .3, 2.2) }],
   takla: y => [kosu(.85, y), { k: 'takla', gec: .1 }, { k: 'bekle', yon: 0, donus: .5, s: 2.8, gec: .3, ust: iki('guc', .35) }],
   salto: y => [kosu(.7, y), { k: 'bekle', yon: 0, s: .35, gec: .22 }, { k: 'salto', gec: .16 }, { k: 'sevinc2', s: 2.6, yon: 0, gec: .3, ust: iki('acik', .3, 1.4) }],
@@ -239,3 +255,15 @@ export const SEVINC = { // yon: koşulan köşe (dünya açısı), kameraya dön
 };
 export const UZUNTU = [() => [{ k: 'bekle', s: 1.5, gec: .35, ust: iki('bas', .35) }, { poz: dizCok, s: 4, gec: .25 }], () => [{ poz: dizCok, s: 4.5, gec: .3 }], () => [{ k: 'uzgun', s: 3.8, gec: .4, ust: iki('bas', .5) }]];
 export const KALECI = { kurtardi: [() => [{ k: 'sicra', a: .62, s: 1.35, gec: .3, yon: 0, ust: tek('yumruk', .2, .95) }, { k: 'bekle', s: 3, gec: .3, yon: 0, ust: iki('guc', .25) }], () => [{ k: 'bekle', s: 1.7, gec: .35, yon: 0, ust: tek('yumruk', .1, 1.6, 9) }, { k: 'sevinc2', s: 3, gec: .3, yon: 0 }], () => [{ k: 'sevinc2', s: 4, gec: .3, yon: 0 }]], yedi: [() => [{ k: 'uzgun', s: 6, gec: .4 }], () => [{ k: 'bekle', s: 6, gec: .4, ust: iki('bas', .5) }]] };
+
+/* ---- golü atana koşan takım arkadaşı ---- */
+export class Arkadas extends Futbolcu {
+  gel(x, z, gecik, yan) { this.kok.position.set(x, 0, z); Object.assign(this, { bekleme: gecik, yan, hal: 'kos', t: Math.random(), aktif: true, dz: null, gec: 1 }); this.kok.visible = false; }
+  birak() { this.aktif = false; this.kok.visible = false; }
+  adimAt(dt, hedef) {
+    if (!this.aktif) return; if ((this.bekleme -= dt) > 0) return; this.kok.visible = true; this.t += dt; const k = this.kok, hx = hedef.x + this.yan * .74, hz = hedef.z - .12, dx = hx - k.position.x, dz = hz - k.position.z, m = Math.hypot(dx, dz);
+    const don = a => { k.rotation.y += (((a - k.rotation.y + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * Math.min(1, dt * 9); };
+    if (this.hal === 'kos') { const v = Math.min(5.2, 1.2 + m * 2.6); k.position.x += dx / m * Math.min(m, v * dt); k.position.z += dz / m * Math.min(m, v * dt); don(Math.atan2(dx, dz)); ornekle('kos', this.t * .55 * Math.max(.5, v / 3.4), this.ham, true); this.ham[0] = this.ham[2] = 0; if (m < 1.6) iki('acik', .01)(this.ham, 1, 0, this); this.uygula(this.ham, dt); if (m < .12) { this.hal = 'sarıl'; this.t = 0; this.gecis(.25); this.klip = Math.random() < .5 ? 'sevinc4' : 'sevinc2'; } }
+    else { don(-this.yan * .55); ornekle(this.klip, this.t, this.ham, true); this.ham[0] = this.ham[2] = 0; this.ham[1] += Math.abs(Math.sin(this.t * 6.2 + this.yan)) * 7; const w = yum(0, .3, this.t); this.kol(this.ham, this.yan > 0 ? 'R' : 'L', ...KOL.omuz, w * .95); this.uygula(this.ham, dt); if (m > 1.1) { this.hal = 'kos'; this.gecis(.2); } else { k.position.x += dx * Math.min(1, dt * 4); k.position.z += dz * Math.min(1, dt * 4); } }
+  }
+}

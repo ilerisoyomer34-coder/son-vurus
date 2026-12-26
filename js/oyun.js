@@ -1,7 +1,7 @@
 // Son Vuruş: oyun akışı, top fiziği, kontroller, kameralar ve menüler
 import * as T from 'three';
 import { sahne, kamera, renderer, KALE, stadyumYukle, taraftarYukle, tribun, takimRenk, ledYaz, fileAdim, fileSinir, fileMat, havaAyarla, hava, kaliteAyarla, kalite, boyut, sahneAdim, konfeti, zaman, cimSac } from './sahne.js';
-import { Futbolcu, Kaleci, oyuncuYukle, KLIP, POZ, yum, SEVINC, UZUNTU, KALECI } from './oyuncu.js';
+import { Futbolcu, Kaleci, oyuncuYukle, KLIP, POZ, yum, SEVINC, UZUNTU, KALECI, Arkadas } from './oyuncu.js';
 import * as ses from './ses.js';
 const V = T.Vector3, $ = s => document.querySelector(s), rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), kis = (x, a, b) => Math.min(b, Math.max(a, x)), gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.283 * Math.random()), sec = l => l[Math.random() * l.length | 0];
 const BY = (s, t) => s.toLocaleUpperCase(['BYZ', 'KRF', 'ABK', 'EGD'].includes(t.kisaltma) ? 'tr' : 'en');
@@ -77,6 +77,12 @@ function atanAdim(dt) {
 }
 function kos() { atan.gecis(.35); atis.durum = 'sut'; atis.t = 0; atis.hiz = 1.12; atis.vurdu = atis.sek = false; }
 const vurusaKalan = () => atis.durum === 'sut' && !atis.vurdu ? (atis.k - atis.F0) / atis.hiz - atis.t : 0;
+// golü atana koşan arkadaşlar: takım başına iki kişi
+const arkadas = [[], []];
+function arkadasKur() { if (!kayit.kalite) return arkadas.flat().forEach(a => a.birak()); mac.t.forEach((t, i) => { const l = atanlar(t).slice(-2); l.forEach((o, k) => { const a = arkadas[i][k] ||= new Arkadas(sahne); a.giydir({ ...gorunum(t, o), ters: false }); a.birak(); }); }); }
+function arkadasGelsin(i) { if (!kayit.kalite) return; const q = atan.yer('Bip01'), y = kam.yan || 1; arkadas[i].forEach((a, k) => a.gel(q.x + y * (k ? 9.5 : -5), q.z + (k ? -3.4 : 1.5), 1.1 + k * .45, k ? y : -y)); }
+const IMZA = {}; // her oyuncunun sevdiği bir sevinç var
+function sevincSec(o) { const l = Object.keys(SEVINC).filter(k => (k !== 'yagmurda' || hava === 'yagmur') && !sonSevinc.includes(k)); IMZA[o.id] ||= Object.keys(SEVINC)[hash(o.id + 'x') % Object.keys(SEVINC).length]; const k = hava === 'yagmur' && Math.random() < .3 && l.includes('yagmurda') ? 'yagmurda' : l.includes(IMZA[o.id]) && Math.random() < .5 ? IMZA[o.id] : sec(l); sonSevinc.push(k); if (sonSevinc.length > 7) sonSevinc.shift(); return k; }
 const atanOyna = k => { atan.dz = null; atan.gecis(.3); atis.durum = k; atis.t = 0; };
 
 /* ---------- KAMERA ---------- */
@@ -93,7 +99,10 @@ function kamHedef(dt) {
     case 'kaleci': kam.hp.set(0, 5.3, -10.8); kam.hl.set(0, d ? 2.3 : 1.2, 1.5); en = 20.5; enaz = 34; kam.hiz = 5; break;
     case 'atanYuz': { const q = atan.yer('Bip01_Neck'); kam.hp.set(q.x + 1.6 - t * .12, 1.5, q.z - 3.1); kam.hl.set(q.x, 1.35, q.z); en = 8.5; enaz = 32; kam.hiz = 3; break; }
     case 'kaleYuz': { const q = kale.yer('Bip01_Spine1'); kam.hp.set(q.x * .75 + .9 - t * .12, 1.05, q.z + 4.5 - Math.min(.8, t * .2)); kam.hl.set(q.x, kis(q.y * .6 + .45, .65, 1.4), q.z); en = 11; enaz = 32; kam.hiz = 3; break; }
-    case 'sevinc': { const q = atan.yer('Bip01_Spine1'), y = kam.yan || 1; kam.hp.set(q.x + y * (1.3 - Math.min(1, t * .3) * 1.6), 1.15 + Math.min(.35, t * .05), q.z + 4.7 - Math.min(.9, t * .2)); kam.hl.set(q.x, kis(q.y * .6 + .45, .75, 1.5), q.z); en = 10; enaz = 34; kam.hiz = 4.5; break; }
+    case 'sevinc': { const q = atan.yer('Bip01_Spine1'), y = kam.yan || 1, st = kam.stil || 0, g = Math.min(1, t / 3.2); en = 11; enaz = 34; kam.hiz = 4.5; kam.hl.set(q.x, kis(q.y * .6 + .45, .75, 1.5), q.z);
+      if (st === 0) kam.hp.set(q.x + y * (1.3 - Math.min(1, t * .3) * 1.6), 1.2 + Math.min(.35, t * .05), q.z + 4.8 - Math.min(.8, t * .2));
+      else if (st === 1) { const a = y * (.9 - 1.25 * g); kam.hp.set(q.x + Math.sin(a) * 4.5, .5 + .35 * g, q.z + Math.cos(a) * 4.5); kam.hl.y += .1; } // yerden dönen kamera
+      else { kam.hp.set(q.x - y * .5, 3.3 - 2 * g, q.z + 6.4 - 1.7 * g); en = 10.5; } break; } // vinç
     case 'uzgun': { const q = atan.yer('Bip01_Spine1'); kam.hp.set(q.x + 1.7 - t * .15, 1.05, q.z - 3.6); kam.hl.set(q.x, kis(q.y * .7 + .3, .7, 1.3), q.z); en = 9.5; enaz = 33; kam.hiz = 4; break; }
     case 'r1': kam.hp.set(-6.6, .75, -.9); kam.hl.copy(top.p).lerp(kale.yer('Bip01_Spine1'), .5 + .2 * yum(6, 1, top.p.z)); en = 18; enaz = 42; kam.hiz = 7; break;
     case 'r2': kam.hp.set(2.7, 1.5, -3.4); kam.hl.copy(top.p).lerp(new V(0, 1, 4), .45); en = 17; enaz = 50; kam.hiz = 7; break;
@@ -122,9 +131,9 @@ const TK = { n: 300, i: 0, dolu: 0, v: [] }; let tekrarK = null, atla = null;
 function kareYaz(dt) { let k = TK.v[TK.i]; if (!k) k = TK.v[TK.i] = { a: new Float32Array(POZ), k: new Float32Array(POZ), p: new V(), q: new T.Quaternion(), dt: 0 }; k.a.set(atan.poz); k.k.set(kale.poz); k.p.copy(top.p); k.q.copy(top.m.quaternion); k.dt = dt; k.v = top.canli; TK.i = (TK.i + 1) % TK.n; TK.dolu = Math.min(TK.n, TK.dolu + 1); }
 async function tekrarOyna(mod) {
   const kareler = []; for (let i = 0; i < TK.dolu; i++) kareler.push(TK.v[(TK.i - TK.dolu + i + TK.n) % TK.n]); let s = kareler.findIndex(k => k.v); if (s < 0) return; s = Math.max(0, s - 28); let top_t = 0, e = s; while (e < kareler.length - 1 && top_t < 2.05) top_t += kareler[e++].dt;
-  $('#tekrar').style.display = 'block'; kaleGor(false); atan.dz = kale.dz = null; atan.kok.position.copy(atis.yer); atan.kok.rotation.y = Math.PI; await olay(r => { tekrarK = { kareler: kareler.slice(s, e), t: 0, bit: r }; atla = r; kamKur(mod, true); }).catch(x => { $('#tekrar').style.display = 'none'; throw x; }); tekrarK = null; atla = null; $('#tekrar').style.display = 'none';
+  $('#tekrar').style.display = 'block'; arkadas.flat().forEach(a => a.birak()); kaleGor(false); atan.dz = kale.dz = null; atan.kok.position.copy(atis.yer); atan.kok.rotation.y = Math.PI; await olay(r => { tekrarK = { kareler: kareler.slice(s, e), t: 0, bit: r }; atla = r; kamKur(mod, true); }).catch(x => { $('#tekrar').style.display = 'none'; throw x; }); tekrarK = null; atla = null; $('#tekrar').style.display = 'none';
 }
-function tekrarAdim(dt) { const r = tekrarK, f = r.kareler; r.t += dt * .36; let t = r.t, i = 0; while (i < f.length - 1 && t > f[i].dt) t -= f[i++].dt; const k = f[i]; atan.yaz(k.a); kale.yaz(k.k); top.p.copy(k.p); top.m.quaternion.copy(k.q); if (i >= f.length - 1) r.bit(); }
+function tekrarAdim(dt) { const r = tekrarK, f = r.kareler; r.t += dt * .46; let t = r.t, i = 0; while (i < f.length - 1 && t > f[i].dt) t -= f[i++].dt; const k = f[i]; atan.yaz(k.a); kale.yaz(k.k); top.p.copy(k.p); top.m.quaternion.copy(k.q); if (i >= f.length - 1) r.bit(); }
 
 /* ---------- GİRİŞ (KONTROLLER) ---------- */
 const isin = new T.Raycaster(), duz = new T.Plane(new V(0, 0, 1), 0), izc = $('#iz'), ig = izc.getContext('2d');
@@ -169,13 +178,13 @@ function sutUygula(g, o) { // giriş -> gerçek hedef
 function yzSut(o, erken) { const s = o.ozellikler.sut; let yon = Math.random() < .5 ? -1 : 1; if (erken && Math.random() < .6) yon = -Math.sign(erken) || yon; if (Math.random() < .09) return { x: rnd(-.5, .5), y: rnd(.6, 1.7), guc: Math.random() < .35 ? .1 : .6, falso: 0 }; const u = Math.random(); return { x: yon * rnd(1.7, 3.25), y: u < .55 ? rnd(.18, .75) : u < .82 ? rnd(.8, 1.5) : rnd(1.6, 2.2), guc: rnd(.42, .6 + s / 330), falso: rnd(-.5, .5) }; }
 async function penalti({ i, insan, kInsan, iki, no }) {
   const T1 = mac.t[i], T2 = mac.t[1 - i], l = atanlar(T1), o = l[no % l.length], kl = kaleciOf(T2), Z = ZOR[kayit.zorluk]; mac.sira = i; mac.oyuncu = o; kaleInsan = kInsan; skorCiz();
-  topKoy(); atanKur(T1, o); kale.x0 = 0; kale.giydir(gorunum(T2, kl, true)); kale.bekle(); kale.egil = 0; TK.dolu = 0; kayitDur = false; tribun.coskuA.value = tribun.coskuB.value = 0; ipucuTop = false; hedefH.visible = false;
+  topKoy(); atanKur(T1, o); kale.x0 = 0; kale.giydir(gorunum(T2, kl, true)); kale.bekle(); kale.egil = 0; TK.dolu = 0; kayitDur = false; arkadas.flat().forEach(a => a.birak()); tribun.coskuA.value = tribun.coskuB.value = 0; ipucuTop = false; hedefH.visible = false;
   kisi(T1, o, `Şut ${o.ozellikler.sut}`); kaleGor(false); ses.soyle('!', 'ad:' + o.id); if (Math.random() < .75) ses.soyle(kritik(i) || (Math.random() < .55 ? 'basinda' : 'gergin')); kamKur('atanYuz', true); mars();
-  await Promise.race([bekle(2.5), olay(r => atla = r)]); atla = null;
+  await Promise.race([bekle(1.7), olay(r => atla = r)]); atla = null;
   let sonuc, g, dalis = null; kisi(T1, o, `Şut ${o.ozellikler.sut}`);
   if (insan) {
     kamKur('sut', true); ipucu(kayit.kontrol === 'kaydir' ? 'Toptan kaleye doğru kaydır' : 'Nişanı sürükle, Vur düğmesini basılı tut'); izGizli = iki; g = await sutGirisi(); ipucu('');
-  } else { kisi(T2, kl, 'Kaleci sensin'); kaleGor(true); kamKur('kaleci', true); ipucu('Şut gelince köşeye dokun, oraya uçarsın'); await bekle(1.1 + rnd(.7)); }
+  } else { kisi(T2, kl, 'Kaleci sensin'); kaleGor(true); kamKur('kaleci', true); ipucu('Şut gelince köşeye dokun, oraya uçarsın'); await bekle(.7 + rnd(.6)); }
   kale.egil = 1; ses.cal('duduk', .55); ses.seviye('ugultu', .55, .6); if (Math.random() < .4) ses.soyle('!', 'duduk'); await bekle(insan ? .25 : .6);
   kos(); const vur = olay(r => atis.olay = r); let kalanS = 9, sutV = null; const dal = (x, y, s) => { if (dalis) return; dalis = { x, y }; const enG = (s - .1) * (kInsan || iki ? 6.4 : 5.4) + .1, D = Math.hypot(x - kale.x0, y - .8), izin = 1.22 + Math.max(.05, enG); if (D > izin) { const k = izin / D; x = kale.x0 + (x - kale.x0) * k; y = .8 + (y - .8) * k; } kale.ucus(x, y, s); };
   if (kInsan && !iki) { giris = { tur: 'kaleci', bit: h => { giris = null; ipucu(''); const k = vurusaKalan(); dal(kis(h.x, -3.7, 3.7), kis(h.y, .15, 2.5), sutV ? Math.max(.3, sutV.sure - top.t - .02) : k + .5); if (!sutV) dalis.erken = k; } }; }
@@ -194,24 +203,24 @@ async function penalti({ i, insan, kInsan, iki, no }) {
   else { ses.cal(evSevinc ? 'gol' : 'ooh', 1, 1, 'tribun'); if (evSevinc) ses.cal('ooh', .4, 1, 'tribun'); ses.soyle('!', sonuc === 'kurtar' ? (top.tut || Math.random() < .7 ? 'kurtaris' : 'parmak') : sonuc === 'direk' ? (top.direk === 2 ? 'ustdirek' : 'direk') : sonuc === 'ust' ? 'ustten' : 'aut'); buyuk(sonuc === 'kurtar' ? 'Kurtardı' : sonuc === 'direk' ? 'Direk' : 'Kaçtı', sonuc === 'kurtar' ? kl.ad : o.ad); }
   if (evSevinc) ses.donguDur('mars1', .5); titre(gol ? [40, 60, 90] : 60); await bekle(gol ? .7 : sonuc === 'kurtar' ? 1 : .8); kayitDur = true; kaleGor(false); kisi(null);
   // kesintisiz sevinç: herkes olduğu yerden devam eder
-  if (gol) { const y = kam.yan = Math.random() < .5 ? 1 : -1, l = Object.keys(SEVINC).filter(k => k !== sonSevinc); sonSevinc = sec(l); atan.dizi(SEVINC[sonSevinc](y * 1.45)); kale.kalk(sec(KALECI.yedi)()); kamKur('sevinc', !insan); }
+  if (gol) { const y = kam.yan = Math.random() < .5 ? 1 : -1, ev = i === 0 || iki; atan.dizi(SEVINC[sevincSec(o)](y * 1.45)); kam.stil = Math.random() * 3 | 0; arkadasGelsin(i); if (ev) { konfeti([T1.forma.ana, T1.forma.ikinci, '#ffffff'], [0, 0, -.4], 260); } kale.kalk(sec(KALECI.yedi)()); kamKur('sevinc', !insan); }
   else { atan.dizi(sec(UZUNTU)()); if (sonuc === 'kurtar') { kale.kalk(sec(KALECI.kurtardi)()); kamKur('kaleYuz', !kInsan ? false : true); if (top.tut) { await Promise.race([bekle(1.3), olay(r => atla = r)]); top.tut = false; top.canli = false; top.p.set(kale.yer('Bip01').x + .6, TR, .5); } } else { kale.kalk(KALECI.kurtardi[1]()); kamKur('uzgun', true); } }
-  await Promise.race([bekle(gol ? 5.2 : 3.6), olay(r => atla = r)]); atla = null;
-  if (kayit.tekrar && (gol || sonuc !== 'aut') && Math.random() < .85) await tekrarOyna(sonuc === 'kurtar' ? sec(['r1', 'r2', 'r4']) : sec(['r1', 'r2', 'r3', 'r4']));
+  await Promise.race([bekle(gol ? 5.4 : 2.8), olay(r => atla = r)]); atla = null;
+  if (kayit.tekrar && (gol || sonuc !== 'aut') && Math.random() < .6) await tekrarOyna(sonuc === 'kurtar' ? sec(['r1', 'r2', 'r4']) : sec(['r1', 'r2', 'r3', 'r4']));
   tribun.coskuA.value = tribun.coskuB.value = 0; ses.seviye('ugultu', .85, 1); return gol;
 }
-let sonucBak = null, kayitDur = false, sonSevinc = '';
+let sonucBak = null, kayitDur = false, sonSevinc = [];
 const topla = a => a.reduce((x, y) => x + y, 0);
 function bittiMi(s) { const [a, b] = s, A = topla(a), B = topla(b); if (a.length <= 5 && b.length <= 5) return A > B + (5 - b.length) || B > A + (5 - a.length); return a.length === b.length && A !== B; }
 function kritik(i) { const s = mac.s.map(x => [...x]); if (s[i].length < 2) return null; const v = s.map(x => [...x]), y = s.map(x => [...x]); v[i].push(1); y[i].push(0); if (bittiMi(v)) return 'atarsa'; if (bittiMi(y)) return 'kacirirsa'; return s[i].length >= 4 ? 'kritik' : null; }
 function mars() { const f = topla(mac.s[0]) - topla(mac.s[1]), m = f > 0 ? 'mars1' : f < 0 ? 'tempo' : Math.random() < .5 ? 'mars2' : 'mars1'; for (const k of ['mars1', 'mars2', 'tempo']) if (k !== m) ses.donguDur(k, 1.5); ses.donguCal(m, .62); }
 function sahaHazir(a, b) { takimRenk(a, b); ledYaz([[BY(a.ad, a), a.forma.ana, a.forma.ikinci], ['SON VURUŞ', '#e3261b', '#ffffff'], [BY(b.ad, b), b.forma.ana, b.forma.ikinci], ['PENALTI KUPASI', '#ffffff', '#101613']]); havaAyarla(kayit.hava); ses.donguDur('menu', .8); ses.donguCal('ugultu', .85); kayit.hava === 'yagmur' ? ses.donguCal('yagmur', .5) : ses.donguDur('yagmur'); }
 async function macOyna(a, b, { iki = false, kupa = null } = {}) {
-  yeniOturum(); goster(''); mac = { mod: iki ? 'iki' : kupa ? 'kupa' : 'seri', t: [a, b], s: [[], []], sira: 0 }; sahaHazir(a, b); atanKur(a, atanlar(a)[0]); kale.giydir(gorunum(b, kaleciOf(b), true)); kale.bekle(); topKoy(); skorCiz(); kamKur('tanitim', true); ses.donguCal('mars1', .7); tribun.coskuA.value = .4;
+  yeniOturum(); goster(''); mac = { mod: iki ? 'iki' : kupa ? 'kupa' : 'seri', t: [a, b], s: [[], []], sira: 0 }; sahaHazir(a, b); atanKur(a, atanlar(a)[0]); kale.giydir(gorunum(b, kaleciOf(b), true)); kale.bekle(); topKoy(); arkadasKur(); skorCiz(); kamKur('tanitim', true); ses.donguCal('mars1', .7); tribun.coskuA.value = .4;
   if (kupa) ses.soyle('tur' + kupa.tur, 'takim:' + a.kisaltma, 'takim:' + b.kisaltma); else ses.soyle('acilis', kayit.hava); ipucu(iki ? `1. oyuncu: ${a.ad}. 2. oyuncu: ${b.ad}` : `${a.ad} karşısında ${b.ad}`, 5);
-  await Promise.race([bekle(kupa ? 6 : 6.5), olay(r => atla = r)]); atla = null; ipucu(''); let n = 0;
+  await Promise.race([bekle(4.6), olay(r => atla = r)]); atla = null; ipucu(''); let n = 0;
   while (!bittiMi(mac.s)) { const i = n % 2, no = n >> 1; if (n === 10) { ses.soyle('uzuyor'); buyuk('Uzatma', 'İlk farkı açan kazanır'); await bekle(1.8); } if (iki) ipucu(i === 0 ? '1. oyuncu atıyor, 2. oyuncu kalede' : '2. oyuncu atıyor, 1. oyuncu kalede', 2.4); await penalti({ i, insan: iki || i === 0, kInsan: iki || i === 1, iki, no }); n++; if (n % 2 === 0 && n < 10 && !bittiMi(mac.s) && topla(mac.s[0]) === topla(mac.s[1]) && Math.random() < .5) ses.soyle('esit'); }
-  const kz = topla(mac.s[0]) > topla(mac.s[1]) ? 0 : 1, K = mac.t[kz], ben = kz === 0 || iki; ses.cal('duduk3', .6); atanKur(K, atanlar(K)[0]); atan.kok.position.set(0, 0, 6); atan.kok.rotation.y = 0; atan.klipOyna('bekle', 0, 0); atan.gec = 1; atan.dizi([...sec([SEVINC.salto, SEVINC.yumruk, SEVINC.burgu])(0).slice(1), { k: 'sevinc2', s: 4.4, gec: .3, yon: 0 }, { k: 'sevinc4', s: 4.4, gec: .3, yon: 0 }]); kamKur('kupa', true); tribun[kz ? 'coskuB' : 'coskuA'].value = 1; const samp = kupa?.tur === 2 && ben; if (ben) konfeti([K.forma.ana, K.forma.ikinci, '#ffffff'], [0, 0, 6], samp ? 700 : 320); ses.cal('gol', ben ? 1 : .6, 1, 'tribun'); ses.soyle(samp ? 'sampiyon' : 'bitti', 'takim:' + K.kisaltma); if (!ben) ses.soyle('kayip'); ses.donguCal(ben ? 'mars1' : 'mars2', .8); buyuk(samp ? 'Şampiyon' : 'Bitti', K.ad); await bekle(3.4);
+  const kz = topla(mac.s[0]) > topla(mac.s[1]) ? 0 : 1, K = mac.t[kz], ben = kz === 0 || iki; ses.cal('duduk3', .6); atanKur(K, atanlar(K)[0]); atan.kok.position.set(0, 0, 6); atan.kok.rotation.y = 0; atan.klipOyna('bekle', 0, 0); atan.gec = 1; atan.dizi([...sec([SEVINC.salto, SEVINC.yumruk, SEVINC.burgu])(0).slice(1), { k: 'sevinc2', s: 4.4, gec: .3, yon: 0 }, { k: 'sevinc4', s: 4.4, gec: .3, yon: 0 }]); arkadas[kz].forEach((a, k) => a.gel(k ? 5 : -5, 4 + k * 3, .3 + k * .3, k ? 1 : -1)); kamKur('kupa', true); tribun[kz ? 'coskuB' : 'coskuA'].value = 1; const samp = kupa?.tur === 2 && ben; if (ben) konfeti([K.forma.ana, K.forma.ikinci, '#ffffff'], [0, 0, 6], samp ? 700 : 320); ses.cal('gol', ben ? 1 : .6, 1, 'tribun'); ses.soyle(samp ? 'sampiyon' : 'bitti', 'takim:' + K.kisaltma); if (!ben) ses.soyle('kayip'); ses.donguCal(ben ? 'mars1' : 'mars2', .8); buyuk(samp ? 'Şampiyon' : 'Bitti', K.ad); await bekle(3.4);
   const sk = mac.s.map(topla); return { kz, sk };
 }
 const sar = f => (...a) => f(...a).catch(e => { if (!(e instanceof Iptal)) { console.error(e); ipucu('Bir hata oldu: ' + e.message, 6); } });
@@ -251,7 +260,7 @@ const kupaMac = sar(async () => {
 
 /* ---------- MENÜLER ---------- */
 function menuSahne() { const t = takim(kayit.takim), o = atanlar(t)[0]; takimRenk(t, takim(kayit.rakip)); ledYaz([['SON VURUŞ', '#e3261b', '#ffffff'], [BY(t.ad, t), t.forma.ana, t.forma.ikinci], ['PENALTI KUPASI', '#ffffff', '#101613']]); atanKur(t, o); atan.kok.position.set(dikey() ? .1 : .9, 0, 8); atan.kok.rotation.y = .1; atis.ofs = [0, 0]; atis.durum = 'bekle'; topKoy(); top.p.set(dikey() ? .62 : 1.5, TR, 8.5); top.m.position.copy(top.p); kale.giydir(gorunum(t, kaleciOf(t), true)); kale.bekle(); havaAyarla(kayit.hava); }
-function menu() { yeniOturum(); mac = null; durdu = false; skorCiz(); kisi(null); ipucu(''); kontrolGor(false); giris = null; kaleGor(false); tribun.coskuA.value = tribun.coskuB.value = 0; for (const k of ['mars1', 'mars2', 'tempo', 'yagmur']) ses.donguDur(k); ses.donguCal('ugultu', .35); ses.donguCal('menu', .8, 'muzik'); menuSahne(); kamKur('menu', true); goster('ana'); }
+function menu() { yeniOturum(); mac = null; durdu = false; arkadas.flat().forEach(a => a.birak()); skorCiz(); kisi(null); ipucu(''); kontrolGor(false); giris = null; kaleGor(false); tribun.coskuA.value = tribun.coskuB.value = 0; for (const k of ['mars1', 'mars2', 'tempo', 'yagmur']) ses.donguDur(k); ses.donguCal('ugultu', .35); ses.donguCal('menu', .8, 'muzik'); menuSahne(); kamKur('menu', true); goster('ana'); }
 const MOD = [['seri', 'Penaltı serisi', 'Hem at hem kurtar, 5 atış'], ['kupa', 'Kupa', '8 takım, 3 tur, tek şampiyon'], ['iki', '2 kişi', 'Aynı cihazda karşılıklı'], ['antrenman', 'Antrenman', 'Hedefleri vur, rekor kır']];
 $('#modlar').innerHTML = MOD.map((m, i) => `<button class="md ${i ? '' : 'bir'}" data-m="${m[0]}"><i></i><span><b>${m[1]}</b><small>${m[2]}</small></span></button>`).join('');
 $('#modlar').onclick = e => { const m = e.target.closest('[data-m]')?.dataset.m; if (!m) return; ses.baslat(); m === 'kupa' && kayit.kupa ? kupaEkran() : secim(m); };
@@ -277,8 +286,8 @@ $('#dur').onclick = duraklat; document.addEventListener('visibilitychange', () =
 let son = 0; const boy = () => { boyut(); const s = Math.min(devicePixelRatio, 2); izc.width = innerWidth * s; izc.height = innerHeight * s; }; addEventListener('resize', boy);
 function adim(g) {
   const dt = durdu ? 0 : g * hizK; if (!durdu) { for (const b of [...bekleyenler]) if ((b.s -= g) <= 0) { bekleyenler.splice(bekleyenler.indexOf(b), 1); b.o === oturum ? b.r() : b.x(new Iptal()); } }
-  if (tekrarK) tekrarAdim(g); else if (!durdu) { atanAdim(dt); if (kale.kok.visible) { if (top.canli) (kale.bak ||= new V()).copy(top.p).multiplyScalar(100 / kale.boy); if (atis.durum === 'sut' && !atis.vurdu && vurusaKalan() < .21 && !atis.sek) { atis.sek = true; if (kale.durum === 'bekle') kale.sek(); } kale.adim(dt); kale.kok.updateMatrixWorld(true); kapsul = top.canli && !kale.dz ? kale.kapsuller() : []; } topAdim(dt); if (mac && !kayitDur) kareYaz(dt); sonucBak?.(); }
-  top.m.position.copy(top.p); fileAdim(Math.min(1 / 60, dt || g * .36), top.p); for (const H of hedefler) if (H.userData.gez) H.position.x = kis(H.userData.x + Math.sin(zaman.value * 1.5) * H.userData.gez, -3.1, 3.1);
+  if (tekrarK) tekrarAdim(g); else if (!durdu) { atanAdim(dt); { const h = arkadas[0].concat(arkadas[1]).filter(a => a.aktif); if (h.length) { atan.kok.updateMatrixWorld(true); const q = atan.yer('Bip01'); h.forEach(a => a.adimAt(dt, q)); } } if (kale.kok.visible) { if (top.canli) (kale.bak ||= new V()).copy(top.p).multiplyScalar(100 / kale.boy); if (atis.durum === 'sut' && !atis.vurdu && vurusaKalan() < .21 && !atis.sek) { atis.sek = true; if (kale.durum === 'bekle') kale.sek(); } kale.adim(dt); kale.kok.updateMatrixWorld(true); kapsul = top.canli && !kale.dz ? kale.kapsuller() : []; } topAdim(dt); if (mac && !kayitDur) kareYaz(dt); sonucBak?.(); }
+  top.m.position.copy(top.p); fileAdim(Math.min(1 / 60, dt || g * .46), top.p); for (const H of hedefler) if (H.userData.gez) H.position.x = kis(H.userData.x + Math.sin(zaman.value * 1.5) * H.userData.gez, -3.1, 3.1);
   if (ipucuTop?.sure) { hedefH.material.opacity = kis((top.t / ipucuTop.sure - ipucuTop.gec) * 4, 0, .9); hedefH.scale.setScalar(1.6 - .6 * Math.min(1, top.t / ipucuTop.sure)); }
   tribun.mars.value = mac && !tribun.coskuA.value ? .8 : .35; sahneAdim(durdu ? 0 : g); kamAdim(tekrarK ? g * .6 : durdu ? 0 : g, g); girisCiz(g); if (!window.__nr) renderer.render(sahne, kamera);
 }
