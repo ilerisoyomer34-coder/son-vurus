@@ -1,0 +1,7 @@
+// IndexedDB otomatik kayıt; dışa ve içe aktarma. IndexedDB kapalıysa bellekte çalışır
+const AD = 'rise-to-glory', bos = () => ({ v: 1, hero: null, stars: {}, best: {}, stats: { goals: 0, assists: 0, matches: 0, moves: 0, headers: 0, curlers: 0, rewinds: 0 }, xp: 0, points: 0, unlocked: 0, settings: {} }); let db = null, z = null; export let data = bos();
+const ac = () => new Promise((r, x) => { const q = indexedDB.open(AD, 1); q.onupgradeneeded = () => q.result.createObjectStore('save'); q.onsuccess = () => r(q.result); q.onerror = () => x(q.error); }), is = (m, f) => new Promise((r, x) => { const q = f(db.transaction('save', m).objectStore('save')); q.onsuccess = () => r(q.result); q.onerror = () => x(q.error); });
+export async function load() { try { db = await ac(); const d = await is('readonly', s => s.get('main')); if (d) data = { ...bos(), ...d, stats: { ...bos().stats, ...d.stats } }; } catch (e) { console.warn('Kayıt açılamadı', e); } return data; }
+export function save(now) { clearTimeout(z); const f = () => db ? is('readwrite', s => s.put(structuredClone(data), 'main')).catch(e => console.warn('kayıt', e)) : null; if (now) return f(); z = setTimeout(f, 250); }
+export function resetCareer() { const s = data.settings; data = bos(); data.settings = s; return save(true); }
+export const exportText = () => JSON.stringify(data); export function importText(t) { const d = JSON.parse(t); if (d?.v !== 1 || typeof d.stars !== 'object') throw Error('format'); data = { ...bos(), ...d }; return save(true); }

@@ -1,0 +1,994 @@
+[
+ {
+  "id": "gök",
+  "name": "Göktepe Akademi",
+  "short": "GÖK",
+  "power": 62,
+  "kit": {
+   "a": "#12305E",
+   "b": "#F2C744",
+   "pattern": "capraz"
+  },
+  "gkKit": {
+   "a": "#19B97C",
+   "b": "#0B1A2E"
+  },
+  "players": [
+   {
+    "name": "Ufuk Ergin",
+    "no": 1,
+    "pos": "GK",
+    "foot": "L",
+    "height": 174,
+    "face": 8,
+    "skin": 1,
+    "stats": {
+     "speed": 60,
+     "accel": 64,
+     "passing": 60,
+     "shot": 60,
+     "finishing": 57,
+     "curl": 60,
+     "control": 67,
+     "heading": 64,
+     "defending": 67,
+     "reflex": 63
+    }
+   },
+   {
+    "name": "Kuzey Gürsoy",
+    "no": 2,
+    "pos": "RB",
+    "foot": "L",
+    "height": 185,
+    "face": 2,
+    "skin": 2,
+    "stats": {
+     "speed": 68,
+     "accel": 64,
+     "passing": 68,
+     "shot": 59,
+     "finishing": 60,
+     "curl": 61,
+     "control": 60,
+     "heading": 61,
+     "defending": 63,
+     "reflex": 68
+    }
+   },
+   {
+    "name": "Polat Savaş",
+    "no": 3,
+    "pos": "CB",
+    "foot": "L",
+    "height": 189,
+    "face": 6,
+    "skin": 1,
+    "stats": {
+     "speed": 65,
+     "accel": 64,
+     "passing": 63,
+     "shot": 59,
+     "finishing": 55,
+     "curl": 58,
+     "control": 57,
+     "heading": 66,
+     "defending": 63,
+     "reflex": 62
+    }
+   },
+   {
+    "name": "Bulut Taşan",
+    "no": 4,
+    "pos": "CB",
+    "foot": "R",
+    "height": 191,
+    "face": 1,
+    "skin": 0,
+    "stats": {
+     "speed": 50,
+     "accel": 64,
+     "passing": 59,
+     "shot": 64,
+     "finishing": 65,
+     "curl": 69,
+     "control": 65,
+     "heading": 64,
+     "defending": 57,
+     "reflex": 62
+    }
+   },
+   {
+    "name": "Doğu Tuncel",
+    "no": 5,
+    "pos": "LB",
+    "foot": "R",
+    "height": 183,
+    "face": 7,
+    "skin": 2,
+    "stats": {
+     "speed": 59,
+     "accel": 61,
+     "passing": 55,
+     "shot": 71,
+     "finishing": 50,
+     "curl": 68,
+     "control": 67,
+     "heading": 64,
+     "defending": 64,
+     "reflex": 53
+    }
+   },
+   {
+    "name": "Koray Karaca",
+    "no": 6,
+    "pos": "DM",
+    "foot": "R",
+    "height": 184,
+    "face": 5,
+    "skin": 0,
+    "stats": {
+     "speed": 62,
+     "accel": 60,
+     "passing": 65,
+     "shot": 64,
+     "finishing": 61,
+     "curl": 60,
+     "control": 61,
+     "heading": 57,
+     "defending": 55,
+     "reflex": 58
+    }
+   },
+   {
+    "name": "Alper Kılınç",
+    "no": 7,
+    "pos": "CM",
+    "foot": "L",
+    "height": 184,
+    "face": 8,
+    "skin": 1,
+    "stats": {
+     "speed": 66,
+     "accel": 60,
+     "passing": 57,
+     "shot": 58,
+     "finishing": 62,
+     "curl": 66,
+     "control": 61,
+     "heading": 56,
+     "defending": 67,
+     "reflex": 59
+    }
+   },
+   {
+    "name": "Yiğit Akman",
+    "no": 8,
+    "pos": "AM",
+    "foot": "R",
+    "height": 179,
+    "face": 0,
+    "skin": 1,
+    "stats": {
+     "speed": 68,
+     "accel": 55,
+     "passing": 64,
+     "shot": 58,
+     "finishing": 57,
+     "curl": 64,
+     "control": 71,
+     "heading": 53,
+     "defending": 63,
+     "reflex": 64
+    }
+   },
+   {
+    "name": "Rüzgar Yelken",
+    "no": 9,
+    "pos": "RW",
+    "foot": "R",
+    "height": 173,
+    "face": 7,
+    "skin": 3,
+    "stats": {
+     "speed": 63,
+     "accel": 59,
+     "passing": 61,
+     "shot": 64,
+     "finishing": 55,
+     "curl": 60,
+     "control": 60,
+     "heading": 64,
+     "defending": 69,
+     "reflex": 52
+    }
+   },
+   {
+    "name": "Deren Bozkır",
+    "no": 10,
+    "pos": "ST",
+    "foot": "L",
+    "height": 172,
+    "face": 2,
+    "skin": 2,
+    "stats": {
+     "speed": 63,
+     "accel": 57,
+     "passing": 60,
+     "shot": 63,
+     "finishing": 60,
+     "curl": 60,
+     "control": 65,
+     "heading": 63,
+     "defending": 64,
+     "reflex": 65
+    }
+   },
+   {
+    "name": "Ege Çelebi",
+    "no": 11,
+    "pos": "LW",
+    "foot": "R",
+    "height": 186,
+    "face": 7,
+    "skin": 1,
+    "stats": {
+     "speed": 65,
+     "accel": 64,
+     "passing": 72,
+     "shot": 63,
+     "finishing": 59,
+     "curl": 60,
+     "control": 61,
+     "heading": 66,
+     "defending": 60,
+     "reflex": 63
+    }
+   }
+  ]
+ },
+ {
+  "id": "dmk",
+  "name": "Demirkapı Gençlik",
+  "short": "DMK",
+  "power": 60,
+  "kit": {
+   "a": "#8E1F2F",
+   "b": "#F4EFE6",
+   "pattern": "bant"
+  },
+  "gkKit": {
+   "a": "#E8B21C",
+   "b": "#14181A"
+  },
+  "players": [
+   {
+    "name": "Deren Ünver",
+    "no": 1,
+    "pos": "GK",
+    "foot": "R",
+    "height": 172,
+    "face": 8,
+    "skin": 1,
+    "stats": {
+     "speed": 58,
+     "accel": 62,
+     "passing": 59,
+     "shot": 51,
+     "finishing": 52,
+     "curl": 61,
+     "control": 56,
+     "heading": 59,
+     "defending": 64,
+     "reflex": 58
+    }
+   },
+   {
+    "name": "Ege Demirci",
+    "no": 2,
+    "pos": "RB",
+    "foot": "R",
+    "height": 178,
+    "face": 3,
+    "skin": 1,
+    "stats": {
+     "speed": 69,
+     "accel": 58,
+     "passing": 58,
+     "shot": 56,
+     "finishing": 57,
+     "curl": 62,
+     "control": 60,
+     "heading": 53,
+     "defending": 60,
+     "reflex": 55
+    }
+   },
+   {
+    "name": "Tuna Dinç",
+    "no": 3,
+    "pos": "CB",
+    "foot": "R",
+    "height": 183,
+    "face": 5,
+    "skin": 0,
+    "stats": {
+     "speed": 59,
+     "accel": 56,
+     "passing": 55,
+     "shot": 59,
+     "finishing": 61,
+     "curl": 60,
+     "control": 59,
+     "heading": 63,
+     "defending": 55,
+     "reflex": 48
+    }
+   },
+   {
+    "name": "Erdem Altay",
+    "no": 4,
+    "pos": "CB",
+    "foot": "L",
+    "height": 175,
+    "face": 6,
+    "skin": 3,
+    "stats": {
+     "speed": 60,
+     "accel": 63,
+     "passing": 61,
+     "shot": 63,
+     "finishing": 52,
+     "curl": 52,
+     "control": 63,
+     "heading": 55,
+     "defending": 54,
+     "reflex": 52
+    }
+   },
+   {
+    "name": "Mete Yalın",
+    "no": 5,
+    "pos": "LB",
+    "foot": "R",
+    "height": 177,
+    "face": 2,
+    "skin": 0,
+    "stats": {
+     "speed": 60,
+     "accel": 54,
+     "passing": 63,
+     "shot": 67,
+     "finishing": 55,
+     "curl": 67,
+     "control": 64,
+     "heading": 59,
+     "defending": 50,
+     "reflex": 67
+    }
+   },
+   {
+    "name": "Ozan Ergin",
+    "no": 6,
+    "pos": "DM",
+    "foot": "L",
+    "height": 192,
+    "face": 1,
+    "skin": 2,
+    "stats": {
+     "speed": 66,
+     "accel": 68,
+     "passing": 60,
+     "shot": 57,
+     "finishing": 66,
+     "curl": 47,
+     "control": 57,
+     "heading": 56,
+     "defending": 57,
+     "reflex": 59
+    }
+   },
+   {
+    "name": "Aras Gürsoy",
+    "no": 7,
+    "pos": "CM",
+    "foot": "R",
+    "height": 176,
+    "face": 0,
+    "skin": 3,
+    "stats": {
+     "speed": 59,
+     "accel": 57,
+     "passing": 63,
+     "shot": 59,
+     "finishing": 60,
+     "curl": 59,
+     "control": 61,
+     "heading": 65,
+     "defending": 60,
+     "reflex": 55
+    }
+   },
+   {
+    "name": "Çağan Savaş",
+    "no": 8,
+    "pos": "AM",
+    "foot": "R",
+    "height": 177,
+    "face": 0,
+    "skin": 0,
+    "stats": {
+     "speed": 56,
+     "accel": 64,
+     "passing": 50,
+     "shot": 54,
+     "finishing": 50,
+     "curl": 65,
+     "control": 53,
+     "heading": 59,
+     "defending": 59,
+     "reflex": 59
+    }
+   },
+   {
+    "name": "Atlas Taşan",
+    "no": 9,
+    "pos": "RW",
+    "foot": "R",
+    "height": 180,
+    "face": 0,
+    "skin": 0,
+    "stats": {
+     "speed": 62,
+     "accel": 65,
+     "passing": 59,
+     "shot": 53,
+     "finishing": 57,
+     "curl": 65,
+     "control": 51,
+     "heading": 57,
+     "defending": 65,
+     "reflex": 63
+    }
+   },
+   {
+    "name": "Barış Tuncel",
+    "no": 10,
+    "pos": "ST",
+    "foot": "R",
+    "height": 187,
+    "face": 8,
+    "skin": 0,
+    "stats": {
+     "speed": 53,
+     "accel": 59,
+     "passing": 60,
+     "shot": 48,
+     "finishing": 53,
+     "curl": 62,
+     "control": 54,
+     "heading": 59,
+     "defending": 58,
+     "reflex": 54
+    }
+   },
+   {
+    "name": "Sarp Karaca",
+    "no": 11,
+    "pos": "LW",
+    "foot": "L",
+    "height": 179,
+    "face": 6,
+    "skin": 0,
+    "stats": {
+     "speed": 56,
+     "accel": 50,
+     "passing": 63,
+     "shot": 58,
+     "finishing": 48,
+     "curl": 55,
+     "control": 61,
+     "heading": 57,
+     "defending": 63,
+     "reflex": 63
+    }
+   }
+  ]
+ },
+ {
+  "id": "ova",
+  "name": "Ovaspor",
+  "short": "OVA",
+  "power": 61,
+  "kit": {
+   "a": "#2F7D4F",
+   "b": "#FFFFFF",
+   "pattern": "cubuk"
+  },
+  "gkKit": {
+   "a": "#5B3FA8",
+   "b": "#FFFFFF"
+  },
+  "players": [
+   {
+    "name": "Barış Çelebi",
+    "no": 1,
+    "pos": "GK",
+    "foot": "R",
+    "height": 175,
+    "face": 6,
+    "skin": 1,
+    "stats": {
+     "speed": 61,
+     "accel": 65,
+     "passing": 67,
+     "shot": 67,
+     "finishing": 67,
+     "curl": 58,
+     "control": 58,
+     "heading": 63,
+     "defending": 64,
+     "reflex": 65
+    }
+   },
+   {
+    "name": "Sarp Çakmak",
+    "no": 2,
+    "pos": "RB",
+    "foot": "R",
+    "height": 186,
+    "face": 7,
+    "skin": 3,
+    "stats": {
+     "speed": 64,
+     "accel": 67,
+     "passing": 62,
+     "shot": 68,
+     "finishing": 66,
+     "curl": 60,
+     "control": 56,
+     "heading": 63,
+     "defending": 64,
+     "reflex": 63
+    }
+   },
+   {
+    "name": "Ufuk Sayar",
+    "no": 3,
+    "pos": "CB",
+    "foot": "L",
+    "height": 177,
+    "face": 4,
+    "skin": 0,
+    "stats": {
+     "speed": 65,
+     "accel": 61,
+     "passing": 56,
+     "shot": 56,
+     "finishing": 74,
+     "curl": 66,
+     "control": 64,
+     "heading": 48,
+     "defending": 64,
+     "reflex": 63
+    }
+   },
+   {
+    "name": "Kuzey Oral",
+    "no": 4,
+    "pos": "CB",
+    "foot": "R",
+    "height": 177,
+    "face": 6,
+    "skin": 0,
+    "stats": {
+     "speed": 65,
+     "accel": 52,
+     "passing": 55,
+     "shot": 50,
+     "finishing": 55,
+     "curl": 64,
+     "control": 55,
+     "heading": 60,
+     "defending": 59,
+     "reflex": 64
+    }
+   },
+   {
+    "name": "Polat Soylu",
+    "no": 5,
+    "pos": "LB",
+    "foot": "R",
+    "height": 180,
+    "face": 2,
+    "skin": 0,
+    "stats": {
+     "speed": 60,
+     "accel": 61,
+     "passing": 64,
+     "shot": 63,
+     "finishing": 58,
+     "curl": 58,
+     "control": 60,
+     "heading": 63,
+     "defending": 77,
+     "reflex": 62
+    }
+   },
+   {
+    "name": "Bulut Ünver",
+    "no": 6,
+    "pos": "DM",
+    "foot": "R",
+    "height": 177,
+    "face": 4,
+    "skin": 1,
+    "stats": {
+     "speed": 57,
+     "accel": 60,
+     "passing": 63,
+     "shot": 62,
+     "finishing": 64,
+     "curl": 62,
+     "control": 59,
+     "heading": 64,
+     "defending": 61,
+     "reflex": 56
+    }
+   },
+   {
+    "name": "Doğu Demirci",
+    "no": 7,
+    "pos": "CM",
+    "foot": "R",
+    "height": 187,
+    "face": 8,
+    "skin": 1,
+    "stats": {
+     "speed": 66,
+     "accel": 45,
+     "passing": 61,
+     "shot": 61,
+     "finishing": 47,
+     "curl": 60,
+     "control": 57,
+     "heading": 60,
+     "defending": 54,
+     "reflex": 63
+    }
+   },
+   {
+    "name": "Koray Dinç",
+    "no": 8,
+    "pos": "AM",
+    "foot": "R",
+    "height": 172,
+    "face": 1,
+    "skin": 3,
+    "stats": {
+     "speed": 65,
+     "accel": 60,
+     "passing": 61,
+     "shot": 64,
+     "finishing": 64,
+     "curl": 70,
+     "control": 60,
+     "heading": 58,
+     "defending": 75,
+     "reflex": 60
+    }
+   },
+   {
+    "name": "Alper Altay",
+    "no": 9,
+    "pos": "RW",
+    "foot": "R",
+    "height": 177,
+    "face": 4,
+    "skin": 1,
+    "stats": {
+     "speed": 60,
+     "accel": 57,
+     "passing": 62,
+     "shot": 62,
+     "finishing": 66,
+     "curl": 52,
+     "control": 59,
+     "heading": 57,
+     "defending": 61,
+     "reflex": 65
+    }
+   },
+   {
+    "name": "Yiğit Yalın",
+    "no": 10,
+    "pos": "ST",
+    "foot": "L",
+    "height": 180,
+    "face": 8,
+    "skin": 3,
+    "stats": {
+     "speed": 65,
+     "accel": 61,
+     "passing": 54,
+     "shot": 73,
+     "finishing": 60,
+     "curl": 62,
+     "control": 63,
+     "heading": 58,
+     "defending": 62,
+     "reflex": 65
+    }
+   },
+   {
+    "name": "Rüzgar Ergin",
+    "no": 11,
+    "pos": "LW",
+    "foot": "R",
+    "height": 188,
+    "face": 2,
+    "skin": 3,
+    "stats": {
+     "speed": 62,
+     "accel": 66,
+     "passing": 64,
+     "shot": 61,
+     "finishing": 65,
+     "curl": 63,
+     "control": 62,
+     "heading": 61,
+     "defending": 59,
+     "reflex": 64
+    }
+   }
+  ]
+ },
+ {
+  "id": "kzl",
+  "name": "Kuzey Limanı",
+  "short": "KZL",
+  "power": 64,
+  "kit": {
+   "a": "#E9EDF2",
+   "b": "#2A6F97",
+   "pattern": "omuz"
+  },
+  "gkKit": {
+   "a": "#F0672B",
+   "b": "#14181A"
+  },
+  "players": [
+   {
+    "name": "Yiğit Karaca",
+    "no": 1,
+    "pos": "GK",
+    "foot": "R",
+    "height": 188,
+    "face": 6,
+    "skin": 3,
+    "stats": {
+     "speed": 70,
+     "accel": 58,
+     "passing": 57,
+     "shot": 59,
+     "finishing": 62,
+     "curl": 58,
+     "control": 62,
+     "heading": 70,
+     "defending": 69,
+     "reflex": 71
+    }
+   },
+   {
+    "name": "Rüzgar Kılınç",
+    "no": 2,
+    "pos": "RB",
+    "foot": "R",
+    "height": 192,
+    "face": 3,
+    "skin": 0,
+    "stats": {
+     "speed": 62,
+     "accel": 58,
+     "passing": 71,
+     "shot": 59,
+     "finishing": 55,
+     "curl": 60,
+     "control": 71,
+     "heading": 64,
+     "defending": 66,
+     "reflex": 56
+    }
+   },
+   {
+    "name": "Deren Akman",
+    "no": 3,
+    "pos": "CB",
+    "foot": "L",
+    "height": 174,
+    "face": 8,
+    "skin": 2,
+    "stats": {
+     "speed": 66,
+     "accel": 64,
+     "passing": 62,
+     "shot": 65,
+     "finishing": 67,
+     "curl": 58,
+     "control": 59,
+     "heading": 58,
+     "defending": 61,
+     "reflex": 58
+    }
+   },
+   {
+    "name": "Ege Yelken",
+    "no": 4,
+    "pos": "CB",
+    "foot": "R",
+    "height": 184,
+    "face": 1,
+    "skin": 1,
+    "stats": {
+     "speed": 69,
+     "accel": 67,
+     "passing": 63,
+     "shot": 58,
+     "finishing": 67,
+     "curl": 54,
+     "control": 64,
+     "heading": 72,
+     "defending": 64,
+     "reflex": 71
+    }
+   },
+   {
+    "name": "Tuna Bozkır",
+    "no": 5,
+    "pos": "LB",
+    "foot": "L",
+    "height": 187,
+    "face": 0,
+    "skin": 1,
+    "stats": {
+     "speed": 67,
+     "accel": 61,
+     "passing": 70,
+     "shot": 66,
+     "finishing": 66,
+     "curl": 70,
+     "control": 60,
+     "heading": 70,
+     "defending": 61,
+     "reflex": 57
+    }
+   },
+   {
+    "name": "Erdem Çelebi",
+    "no": 6,
+    "pos": "DM",
+    "foot": "L",
+    "height": 174,
+    "face": 7,
+    "skin": 0,
+    "stats": {
+     "speed": 63,
+     "accel": 71,
+     "passing": 61,
+     "shot": 56,
+     "finishing": 62,
+     "curl": 69,
+     "control": 58,
+     "heading": 65,
+     "defending": 71,
+     "reflex": 71
+    }
+   },
+   {
+    "name": "Mete Çakmak",
+    "no": 7,
+    "pos": "CM",
+    "foot": "R",
+    "height": 180,
+    "face": 5,
+    "skin": 0,
+    "stats": {
+     "speed": 63,
+     "accel": 65,
+     "passing": 47,
+     "shot": 63,
+     "finishing": 68,
+     "curl": 63,
+     "control": 73,
+     "heading": 58,
+     "defending": 65,
+     "reflex": 64
+    }
+   },
+   {
+    "name": "Ozan Sayar",
+    "no": 8,
+    "pos": "AM",
+    "foot": "R",
+    "height": 184,
+    "face": 4,
+    "skin": 3,
+    "stats": {
+     "speed": 58,
+     "accel": 59,
+     "passing": 63,
+     "shot": 66,
+     "finishing": 60,
+     "curl": 68,
+     "control": 67,
+     "heading": 60,
+     "defending": 70,
+     "reflex": 74
+    }
+   },
+   {
+    "name": "Aras Oral",
+    "no": 9,
+    "pos": "RW",
+    "foot": "R",
+    "height": 181,
+    "face": 4,
+    "skin": 1,
+    "stats": {
+     "speed": 66,
+     "accel": 67,
+     "passing": 60,
+     "shot": 72,
+     "finishing": 72,
+     "curl": 64,
+     "control": 65,
+     "heading": 61,
+     "defending": 71,
+     "reflex": 60
+    }
+   },
+   {
+    "name": "Çağan Soylu",
+    "no": 10,
+    "pos": "ST",
+    "foot": "R",
+    "height": 176,
+    "face": 3,
+    "skin": 1,
+    "stats": {
+     "speed": 68,
+     "accel": 65,
+     "passing": 65,
+     "shot": 62,
+     "finishing": 71,
+     "curl": 60,
+     "control": 66,
+     "heading": 60,
+     "defending": 70,
+     "reflex": 66
+    }
+   },
+   {
+    "name": "Atlas Ünver",
+    "no": 11,
+    "pos": "LW",
+    "foot": "L",
+    "height": 174,
+    "face": 0,
+    "skin": 3,
+    "stats": {
+     "speed": 59,
+     "accel": 65,
+     "passing": 65,
+     "shot": 55,
+     "finishing": 62,
+     "curl": 64,
+     "control": 64,
+     "heading": 58,
+     "defending": 68,
+     "reflex": 59
+    }
+   }
+  ]
+ }
+]

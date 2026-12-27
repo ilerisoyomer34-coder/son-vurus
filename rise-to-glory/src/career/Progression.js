@@ -1,0 +1,4 @@
+// Deneyim, seviye, yetenek puanı ve genel oyuncu puanı (50'den 99'a)
+export const UPG = ['speed', 'accel', 'passing', 'shot', 'finishing', 'curl', 'control', 'heading']; export const baseStats = pos => { const b = Object.fromEntries(UPG.map(a => [a, 50])), k = { ST: ['finishing', 'shot'], LW: ['speed', 'control'], RW: ['speed', 'curl'], AM: ['passing', 'curl'], CM: ['passing', 'control'] }[pos] || []; for (const a of k) b[a] += 4; return b; };
+export const cost = v => v < 70 ? 1 : v < 85 ? 2 : 3; export const rating = s => Math.round(UPG.reduce((a, k) => a + s[k], 0) / UPG.length); export const need = l => 100 + l * 45; export function levelOf(xp) { let l = 1; while (xp >= need(l)) { xp -= need(l); l++; } return { l, pct: Math.round(xp / need(l) * 100) }; }
+export function gain(d, xp) { const a = levelOf(d.xp).l; d.xp += xp; const b = levelOf(d.xp).l; d.points += (b - a) * 3 + 1; return { xp, up: b - a, points: (b - a) * 3 + 1 }; }

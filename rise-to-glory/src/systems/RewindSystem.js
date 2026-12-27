@@ -1,0 +1,6 @@
+// Karar anlarının tam fotoğrafı: top, oyuncular (poz ve hız dahil), kaleci, yapay zekâ, kamera ve sayaçlar. Ücretsiz ve sınırsız
+export class RewindSystem {
+  constructor() { this.stack = []; this.used = 0; } clear() { this.stack = []; this.used = 0; }
+  push(m) { const g = m.keeper; this.stack.push({ all: m.all.map(o => o.save()), hi: m.all.indexOf(m.holder), aim: m.holder.aim, ball: { p: m.ball.p.clone(), q: m.ball.q.clone() }, gk: { x: g.x, z: g.z, y: g.yaw, t: g.t, yol: g.yol }, stats: { ...m.stats }, n: m.phase.n, header: m.phase.header, clock: m.clock, cam: { p: m.cam.hp.clone(), l: m.cam.hl.clone(), f: m.cam.fov } }); }
+  restore(m, back = 0) { for (; back > 0 && this.stack.length > 1; back--) this.stack.pop(); const s = this.stack[this.stack.length - 1]; if (!s) return false; this.used++; m.all.forEach((o, i) => o.load(s.all[i])); const g = m.keeper; g.reset(s.gk.x, s.gk.z, s.gk.y); g.t = s.gk.t; g.yol = s.gk.yol; m.gkAI.plan = m.gkAI.lob = null; m.ball.place(s.ball.p); m.ball.q.copy(s.ball.q); m.holder = m.all[s.hi]; if (s.header) { m.holder.state = 'head'; m.holder.t = 0; } else m.holder.take(s.ball.p, s.aim, true); m.stats = { ...s.stats }; m.clock = s.clock; m.phase = { name: 'decide', n: s.n, header: s.header, t: 0 }; return true; }
+}

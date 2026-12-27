@@ -1,0 +1,482 @@
+{
+ "season": 1,
+ "title": {
+  "tr": "Göktepe Akademi",
+  "en": "Göktepe Academy"
+ },
+ "people": {
+  "coach": {
+   "tr": "Cemal Hoca",
+   "en": "Coach Cemal"
+  },
+  "friend": {
+   "tr": "Toprak",
+   "en": "Toprak"
+  },
+  "scout": {
+   "tr": "Mira, gözlemci",
+   "en": "Mira, scout"
+  }
+ },
+ "levels": [
+  {
+   "id": 1,
+   "season": 1,
+   "name": {
+    "tr": "İlk şans",
+    "en": "First chance"
+   },
+   "stadium": "academy",
+   "weather": "day",
+   "wind": [
+    0,
+    0
+   ],
+   "minute": 34,
+   "score": [
+    0,
+    0
+   ],
+   "rival": "ova",
+   "difficulty": 0.12,
+   "hero": 0,
+   "ball": [
+    3,
+    20
+   ],
+   "mates": [
+    {
+     "at": [
+      3,
+      20
+     ]
+    },
+    {
+     "at": [
+      -6,
+      19
+     ],
+     "runs": [
+      [
+       -3,
+       9
+      ]
+     ]
+    }
+   ],
+   "foes": [
+    [
+     6.4,
+     24
+    ],
+    [
+     -4.4,
+     14.5
+    ]
+   ],
+   "oneOnOne": true,
+   "goals": [
+    "heroGoal",
+    "corner"
+   ],
+   "reward": {
+    "xp": 60
+   },
+   "talk": [
+    [
+     "coach",
+     {
+      "tr": "Kaleciyle baş başasın. Parmağını kaydır, yolu çiz, köşeyi hedefle.",
+      "en": "You are alone with the keeper. Swipe, draw the path, pick your corner."
+     }
+    ]
+   ],
+   "hint": {
+    "tr": "Penaltı gibi: kaleye doğru kaydır, köşede bırak",
+    "en": "Just like a penalty: swipe to the goal, release in the corner"
+   }
+  },
+  {
+   "id": 2,
+   "season": 1,
+   "name": {
+    "tr": "Aradan sıyrıl",
+    "en": "Slip through"
+   },
+   "stadium": "academy",
+   "weather": "sunset",
+   "wind": [
+    0,
+    0
+   ],
+   "minute": 57,
+   "score": [
+    0,
+    1
+   ],
+   "rival": "dmk",
+   "difficulty": 0.2,
+   "hero": 1,
+   "ball": [
+    -6,
+    30
+   ],
+   "mates": [
+    {
+     "at": [
+      -6,
+      30
+     ]
+    },
+    {
+     "at": [
+      2,
+      26
+     ],
+     "runs": [
+      [
+       3.5,
+       13
+      ]
+     ]
+    },
+    {
+     "at": [
+      11,
+      24
+     ],
+     "runs": [
+      [
+       8,
+       12
+      ]
+     ]
+    }
+   ],
+   "foes": [
+    [
+     -2,
+     23
+    ],
+    [
+     5.5,
+     19
+    ],
+    [
+     0,
+     11.5
+    ]
+   ],
+   "goals": [
+    "heroGoal",
+    "moves:2"
+   ],
+   "reward": {
+    "xp": 80
+   },
+   "talk": [
+    [
+     "friend",
+     {
+      "tr": "Top bende. Sen koş, pası önüne bırakırım.",
+      "en": "I have it. Run, I will put it in front of you."
+     }
+    ]
+   ],
+   "hint": {
+    "tr": "Kırmızı işaretli arkadaş sensin: koşu yoluna pas çiz",
+    "en": "The marked player is you: draw into the run"
+   }
+  },
+  {
+   "id": 3,
+   "season": 1,
+   "name": {
+    "tr": "Kanattan gelen",
+    "en": "From the wing"
+   },
+   "stadium": "academy",
+   "weather": "day",
+   "wind": [
+    1.5,
+    0
+   ],
+   "minute": 71,
+   "score": [
+    1,
+    1
+   ],
+   "rival": "ova",
+   "difficulty": 0.26,
+   "hero": 1,
+   "ball": [
+    19,
+    17
+   ],
+   "mates": [
+    {
+     "at": [
+      19,
+      17
+     ],
+     "runs": [
+      [
+       14,
+       9
+      ]
+     ]
+    },
+    {
+     "at": [
+      2,
+      16
+     ],
+     "runs": [
+      [
+       0.5,
+       7.5
+      ]
+     ]
+    },
+    {
+     "at": [
+      -7,
+      17
+     ],
+     "runs": [
+      [
+       -3.5,
+       8
+      ]
+     ]
+    }
+   ],
+   "foes": [
+    [
+     7,
+     8.5
+    ],
+    [
+     -1.5,
+     9.5
+    ],
+    [
+     14,
+     13
+    ]
+   ],
+   "goals": [
+    "header",
+    "lofted"
+   ],
+   "reward": {
+    "xp": 90
+   },
+   "talk": [
+    [
+     "coach",
+     {
+      "tr": "Çizgin rakibin üstünden geçerse top havalanır. Ortala, kafayı vur.",
+      "en": "If your line passes over a defender the ball lifts. Cross it, head it."
+     }
+    ]
+   ],
+   "hint": {
+    "tr": "Ceza sahasına havadan orta çiz",
+    "en": "Draw a high cross into the box"
+   }
+  },
+  {
+   "id": 4,
+   "season": 1,
+   "name": {
+    "tr": "Baraj",
+    "en": "The wall"
+   },
+   "stadium": "arena",
+   "weather": "night",
+   "wind": [
+    0,
+    0
+   ],
+   "minute": 83,
+   "score": [
+    1,
+    1
+   ],
+   "rival": "dmk",
+   "difficulty": 0.32,
+   "hero": 0,
+   "ball": [
+    4,
+    21.5
+   ],
+   "mates": [
+    {
+     "at": [
+      4,
+      21.5
+     ]
+    },
+    {
+     "at": [
+      -6,
+      19
+     ],
+     "runs": [
+      [
+       -3,
+       9
+      ]
+     ]
+    }
+   ],
+   "foes": [
+    [
+     1.35,
+     12.75
+    ],
+    [
+     2.05,
+     12.6
+    ],
+    [
+     2.75,
+     12.45
+    ],
+    [
+     -3.4,
+     11.5
+    ]
+   ],
+   "setPiece": "freekick",
+   "goals": [
+    "curl",
+    "direct"
+   ],
+   "reward": {
+    "xp": 110
+   },
+   "talk": [
+    [
+     "scout",
+     {
+      "tr": "Büyük stada hoş geldin. Tribünde seni izleyenler var.",
+      "en": "Welcome to the big stage. People came to watch you."
+     }
+    ]
+   ],
+   "hint": {
+    "tr": "Kavisli çiz: top barajın etrafından döner",
+    "en": "Draw a curve: the ball bends around the wall"
+   }
+  },
+  {
+   "id": 5,
+   "season": 1,
+   "name": {
+    "tr": "Doksanıncı dakika",
+    "en": "Ninetieth minute"
+   },
+   "stadium": "arena",
+   "weather": "rain",
+   "wind": [
+    -2,
+    0
+   ],
+   "minute": 90,
+   "score": [
+    2,
+    2
+   ],
+   "rival": "kzl",
+   "difficulty": 0.4,
+   "hero": 1,
+   "ball": [
+    0,
+    41
+   ],
+   "mates": [
+    {
+     "at": [
+      0,
+      41
+     ]
+    },
+    {
+     "at": [
+      -9,
+      35
+     ],
+     "runs": [
+      [
+       -7,
+       21
+      ],
+      [
+       -2,
+       9
+      ]
+     ]
+    },
+    {
+     "at": [
+      10,
+      34
+     ],
+     "runs": [
+      [
+       9,
+       20
+      ],
+      [
+       5,
+       9
+      ]
+     ]
+    }
+   ],
+   "foes": [
+    [
+     2.5,
+     31
+    ],
+    [
+     -4,
+     25
+    ],
+    [
+     4,
+     18
+    ]
+   ],
+   "goals": [
+    "heroGoal",
+    "moves:3"
+   ],
+   "reward": {
+    "xp": 150
+   },
+   "talk": [
+    [
+     "friend",
+     {
+      "tr": "Hepsi önde kaldı! Bu son top!",
+      "en": "They are all upfield! This is the last ball!"
+     }
+    ],
+    [
+     "coach",
+     {
+      "tr": "Sözleşmen bu atağın ucunda. Oyna.",
+      "en": "Your contract is at the end of this attack. Play."
+     }
+    ]
+   ],
+   "hint": {
+    "tr": "Islak zeminde pas hızlanır",
+    "en": "Passes skid on wet grass"
+   }
+  }
+ ]
+}

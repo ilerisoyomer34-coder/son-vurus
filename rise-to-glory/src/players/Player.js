@@ -1,0 +1,39 @@
+// Saha oyuncusu: ivmeli koşu, topu önüne alma, vuruş, kafa ve sevinç durumları
+import * as T from 'three';
+import { Teammate } from './Teammate.js';
+import { KLIP, POZ, ornekle, hizi, RAHAT, KOSU } from './AnimationController.js';
+import { scene } from '../core/Engine.js';
+const V = T.Vector3, kis = (x, a, b) => Math.min(b, Math.max(a, x)); export const aci = a => ((a + Math.PI * 3) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+export const ATTRS = ['speed', 'accel', 'agility', 'stamina', 'strength', 'passing', 'shot', 'finishing', 'curl', 'control', 'technique', 'vision', 'positioning', 'reflex', 'decision', 'weakFoot', 'heading', 'defending', 'confidence'];
+export const fullStats = (o = {}, temel = 60) => Object.fromEntries(ATTRS.map(a => [a, o[a] ?? temel]));
+function reRoot(f, x, z, R, dvx = 0, dvz = 0) { // taşıyıcı kök değişir, gövde yerinde kalır
+  const k = f.kok, S = k.scale.y, ay = k.scale.x < 0 ? -1 : 1, p = f.poz, c = Math.cos(k.rotation.y), s = Math.sin(k.rotation.y), lx = p[0] * ay * S / 100, lz = p[2] * S / 100, wx = k.position.x + lx * c + lz * s, wz = k.position.z + lz * c - lx * s, a = (k.rotation.y - R) * ay, C = Math.cos(R), D = Math.sin(R), ca = Math.cos(a), sa = Math.sin(a), h = f.hiz;
+  f.cevir(p, a); k.position.set(x, 0, z); k.rotation.y = R; const dx = wx - x, dz = wz - z; p[0] = (dx * C - dz * D) * 100 / S * ay; p[2] = (dz * C + dx * D) * 100 / S; for (const j of [0, 3]) { const X = h[j], Z = h[j + 2]; h[j] = X * ca + Z * sa; h[j + 2] = Z * ca - X * sa; } h[0] += (dvx * C - dvz * D) * 100 / S * ay; h[2] += (dvz * C + dvx * D) * 100 / S; f.eski.set(p);
+}
+const bodyAt = f => { const k = f.kok, S = k.scale.y, ay = k.scale.x < 0 ? -1 : 1, c = Math.cos(k.rotation.y), s = Math.sin(k.rotation.y), lx = f.poz[0] * ay * S / 100, lz = f.poz[2] * S / 100; return [k.position.x + lx * c + lz * s, k.position.z + lz * c - lx * s]; };
+const KF = {}, kickInfo = ad => KF[ad] ||= (() => { const c = KLIP()[ad], F0 = c.k / 30 - .46, r = ornekle(ad, F0, new Float32Array(POZ)); return { F0, k: c.k / 30, toe: c.toe, ofs: [r[0], r[2]] }; })();
+export class Player {
+  constructor() { this.f = new Teammate(scene); }
+  spawn(team, info, look, x, z, yaw) { const st = info.stats; Object.assign(this, { team, info, st, x, z, vx: 0, vz: 0, yaw, aim: yaw, max: 5 + st.speed * .028, acc: 6 + st.accel * .055, goTo: null, state: 'free', kind: '', ft: Math.random() * 3, wi: 0, think: 0, clip: 'sutA', look: null, wall: false, routes: [], tempo: 1, busy: false, cut: null, dribble: null }); const f = this.f; f.giydir(look); f.kok.visible = true; f.aktif = false; f.dz = null; f.gec = 1; f.bakHedef = null; f.kok.position.set(x, 0, z); f.kok.rotation.y = yaw; this.gait(0, true); return this; }
+  get side() { return this.f.kok.scale.x < 0 ? -1 : 1; } get cm() { return this.f.kok.scale.y / 100; }
+  get route() { const h = this.routes[this.wi]; return h ? { x: h[0], z: h[1] } : null; }
+  gait(dt, now) { const f = this.f, m = Math.hypot(this.vx, this.vz), kd = m < .3 ? 'bekle' : m < (this.kind === 'kos' ? 1.7 : 2.3) ? 'yuru' : 'kos'; if (kd !== this.kind) { this.kind = kd; if (!now) f.gecis(.26); f.elR = kd === 'kos' ? KOSU : RAHAT; } this.ft += kd === 'bekle' ? dt : dt * m / (hizi(kd) * f.kok.scale.y); ornekle(kd, this.ft, f.ham, true); f.ham[0] = f.ham[2] = 0; f.uygula(f.ham, dt); }
+  step(dt, ball) {
+    const f = this.f, k = f.kok; if (this.state === 'act') return f.dizAdim(dt); if (this.state === 'hug') return f.adimAt(dt, this.hugAt);
+    if (this.state === 'hold') { const s = kickInfo(this.clip), d = aci(this.aim - this.yaw), b = this.cm; this.yaw += d * Math.min(1, dt * 9); const don = Math.abs(d) > .12, c = Math.cos(this.yaw), q = Math.sin(this.yaw), lx = s.toe[0] * b * this.side, lz = (s.toe[2] + 13) * b; k.position.set(this.B.x - lx * c - lz * q, 0, this.B.z - lz * c + lx * q); k.rotation.y = this.yaw; const kd = don ? 'yuru' : 'bekle'; if (kd !== this.kind) { this.kind = kd; f.gecis(.25); } this.ft += dt * (don ? .8 : 1); ornekle(kd, this.ft, f.ham, true); f.ham[0] = s.ofs[0]; f.ham[2] = s.ofs[1]; f.bakHedef = ball.p; f.bakW = .5; f.uygula(f.ham, dt); [this.x, this.z] = bodyAt(f); return; }
+    if (this.state === 'kick') { const s = kickInfo(this.clip); this.t += dt * 1.15; f.klipOyna(this.clip, s.F0 + this.t, dt); if (!this.hit && s.F0 + this.t >= s.k) { this.hit = true; const g = this.onHit; this.onHit = null; g?.(); } [this.x, this.z] = bodyAt(f); if (s.F0 + this.t > s.k + .5) { reRoot(f, this.x, this.z, this.yaw); this.state = 'free'; this.kind = ''; this.vx = this.vz = 0; } return; }
+    if (this.state === 'head') { this.t += dt; ornekle('sicra', .55 + this.t, f.ham); f.ham[0] = f.ham[2] = 0; f.uygula(f.ham, dt); if (this.t > 1.3) { this.state = 'free'; this.kind = ''; } return; }
+    let hx = 0, hz = 0; if (this.goTo) { const dx = this.goTo.x - this.x, dz = this.goTo.z - this.z, m = Math.hypot(dx, dz), v = Math.min(this.max * this.tempo, Math.sqrt(12 * Math.max(0, m - .05))); if (m > .08) { hx = dx / m * v; hz = dz / m * v; } }
+    const ax = hx - this.vx, az = hz - this.vz, m = Math.hypot(ax, az), l = (hx * this.vx + hz * this.vz < 0 ? this.acc * 1.3 : this.acc) * dt; if (m > l) { this.vx += ax / m * l; this.vz += az / m * l; } else { this.vx = hx; this.vz = hz; }
+    this.x += this.vx * dt; this.z += this.vz * dt; const v = Math.hypot(this.vx, this.vz), y = v > .5 ? Math.atan2(this.vx, this.vz) : Math.atan2(ball.p.x - this.x, ball.p.z - this.z); this.yaw += aci(y - this.yaw) * Math.min(1, dt * (v > .5 ? 10 : 6)); k.position.set(this.x, 0, this.z); k.rotation.y = this.yaw; f.bakHedef = ball.p; f.bakW = .7; this.gait(dt);
+  }
+  take(B, yaw, now) { const f = this.f, s = kickInfo(this.clip); this.B = B.clone(); this.aim = yaw; const b = this.cm, c = Math.cos(yaw), q = Math.sin(yaw), lx = s.toe[0] * b * this.side, lz = (s.toe[2] + 13) * b; reRoot(f, B.x - lx * c - lz * q, B.z - lz * c + lx * q, yaw, this.vx, this.vz); this.yaw = yaw; this.state = 'hold'; this.kind = 'bekle'; this.vx = this.vz = 0; if (now) { f.gec = 1; ornekle('bekle', this.ft, f.ham, true); f.ham[0] = s.ofs[0]; f.ham[2] = s.ofs[1]; f.uygula(f.ham, 0); [this.x, this.z] = bodyAt(f); } else f.gecis(.42); }
+  ballSpot(yaw) { const s = kickInfo(this.clip), b = this.cm, c = Math.cos(yaw), q = Math.sin(yaw), lx = (s.toe[0] - s.ofs[0]) * b * this.side, lz = (s.toe[2] + 13 - s.ofs[1]) * b; return new V(kis(this.x + lx * c + lz * q, -33.8, 33.8), .11, Math.max(.5, this.z + lz * c - lx * q)); }
+  kick(onHit) { this.state = 'kick'; this.t = 0; this.hit = false; this.onHit = onHit; this.f.gecis(.2); }
+  release() { const f = this.f; [this.x, this.z] = bodyAt(f); reRoot(f, this.x, this.z, this.aim); this.yaw = this.aim; this.state = 'free'; this.kind = ''; }
+  act(list) { const f = this.f; if (this.state !== 'free') [this.x, this.z] = bodyAt(f); reRoot(f, this.x, this.z, f.kok.rotation.y, this.vx, this.vz); f.bakHedef = null; f.dizi(list); this.state = 'act'; }
+  hug(at, delay, side) { this.state = 'hug'; this.hugAt = at; Object.assign(this.f, { aktif: true, bekleme: delay, yan: side, hal: 'kos', t: Math.random(), dz: null }); }
+  hide() { this.f.kok.visible = false; this.f.aktif = false; }
+  save() { return { x: this.x, z: this.z, vx: this.vx, vz: this.vz, yaw: this.yaw, wi: this.wi, ft: this.ft, goTo: this.goTo && { ...this.goTo }, think: this.think, busy: this.busy, kind: this.kind, poz: this.f.poz.slice(), hiz: this.f.hiz.slice() }; }
+  load(q) { const f = this.f; Object.assign(this, { x: q.x, z: q.z, vx: q.vx, vz: q.vz, yaw: q.yaw, wi: q.wi, ft: q.ft, goTo: q.goTo && { ...q.goTo }, think: q.think, busy: q.busy, kind: q.kind, state: 'free', dribble: null, cut: null }); f.dz = null; f.aktif = false; f.gec = 1; f.kok.visible = true; f.kok.position.set(q.x, 0, q.z); f.kok.rotation.y = q.yaw; f.poz.set(q.poz); f.eski.set(q.poz); f.hiz.set(q.hiz); f.yaz(f.poz); }
+}
