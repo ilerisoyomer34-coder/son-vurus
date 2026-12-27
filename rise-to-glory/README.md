@@ -14,9 +14,8 @@ Sonra `http://localhost:8000` adresine git. (Dosyayı çift tıklayarak açmak �
 
 ## Kontroller
 
-- **Çiz:** Ekranın herhangi bir yerinden kaydır, parmağını hedefte bırak. Toptan başlamak şart değil. Kıvrım falso, bittiği yer hedef, hız ve uzunluk güçtür. Kamera çizerken sabittir.
+- **Çiz:** Ekranın herhangi bir yerinden kaydır, parmağını hedefte bırak. Toptan başlamak şart değil. Top çizdiğin çizgiyi izler: pas mı, orta mı, şut mu olduğunu oyun kendi anlar. Hızlı çizmek şutu sertleştirir. Kamera çizerken sabittir.
 - **İptal:** Parmağı başladığın yere geri getir, ikinci parmağı dokundur ya da Esc'ye bas.
-- **Vuruş türü:** Alttaki şerit. "Otomatik" pas, uzun pas, orta ve şutu kendi seçer.
 - **Geri sar:** Ücretsiz ve sınırsız. **Kamera:** yayın, yakın, üst.
 
 ## Bu sürümde olanlar (Faz 1)

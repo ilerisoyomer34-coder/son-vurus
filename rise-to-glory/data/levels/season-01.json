@@ -184,8 +184,8 @@
     ]
    ],
    "hint": {
-    "tr": "Kırmızı işaretli arkadaş sensin: koşu yoluna pas çiz",
-    "en": "The marked player is you: draw into the run"
+    "tr": "{no} numara sensin: ona pas çiz, sonra kaleye vur",
+    "en": "You are number {no}: draw a pass to him, then shoot"
    }
   },
   {
