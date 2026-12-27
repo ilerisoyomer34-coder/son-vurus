@@ -3,20 +3,37 @@ import * as T from 'three';
 import { GLTFLoader } from '../lib/GLTFLoader.js';
 import { ikili } from './sahne.js';
 import { clone } from '../lib/SkeletonUtils.js';
+import { bedenCoz, ayar as bedenAyar } from './beden.js';
+export { bedenAyar };
 const V = T.Vector3, Q = T.Quaternion, _q = new T.Quaternion(), _r = new T.Quaternion(), Y = new V(0, 1, 0), Z = new V(0, 0, 1);
 export const yum = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-let kemik, klip, veri, adim, model = [], resim = [], dokular = [];
+let kafalar = [], kemik, klip, veri, adim, model = [], resim = [], dokular = [];
 export let POZ; // poz dizisi uzunluğu
 export const KLIP = () => klip;
 
+// ek kafalar (Microsoft Rocketbox): aynı iskelete oturan ayrı yüzler
+async function kafaYukle() {
+  const tl = new T.TextureLoader(), j = await (await fetch('model/kafalar.json')).json(), b = await ikili('kafalar.bin'); const dk = async (u, renk) => { const t = await tl.loadAsync(u); if (renk) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; };
+  kafalar = await Promise.all(j.l.map(async k => { const par = k.par.map(q => { let o = q.o; const g = new T.BufferGeometry(), al = (C, n) => { const a = new C(b.slice(o, o + n * C.BYTES_PER_ELEMENT)); o += n * C.BYTES_PER_ELEMENT; return a; }, P = al(Int16Array, q.n * 3), uv = al(Uint16Array, q.n * 2), si = al(Uint8Array, q.n * 4), sw = al(Uint8Array, q.n * 4), ix = al(Uint16Array, q.i), no = al(Int8Array, q.n * 4), p = new Float32Array(q.n * 3), n3 = new Float32Array(q.n * 3);
+      for (let i = 0; i < q.n; i++) { p[i * 3] = P[i * 3] / 100; p[i * 3 + 1] = -P[i * 3 + 2] / 100; p[i * 3 + 2] = P[i * 3 + 1] / 100; n3[i * 3] = no[i * 4] / 127; n3[i * 3 + 1] = -no[i * 4 + 2] / 127; n3[i * 3 + 2] = no[i * 4 + 1] / 127; }
+      g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('normal', new T.BufferAttribute(n3, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2, true)); g.setAttribute('skinWeight', new T.BufferAttribute(sw, 4, true)); g.setIndex(new T.BufferAttribute(ix, 1)); return { tur: q.tur, g, si }; });
+    return { oran: k.oran, par, renk: await dk(`model/k${k.k}.jpg`, true), nor: await dk(`model/k${k.k}_n.jpg`), sac: par.some(x => x.tur === 'sac') ? await dk(`model/k${k.k}_s.png`, true) : null, kemik: j.kemik }; }));
+}
+function kafaTak(v, i, ten) { // i: 0 modelin kendi kafası, 1.. ek kafalar
+  v.kf ||= {}; for (const o of v.asil) o.visible = !i; for (const k in v.kf) v.kf[k].forEach(o => o.visible = +k === i); if (!i || v.kf[i]) { v.kf[i]?.forEach(o => o.material.color.set(ten)); return; }
+  const k = kafalar[i - 1], sk = v.vucut.skeleton, es = k.kemik.map(n => Math.max(0, sk.bones.findIndex(b => b.name === n || b.name === n.replace(/ /g, '_'))));
+  v.kf[i] = k.par.map(q => { if (!q.hazir) { q.hazir = true; q.g.setAttribute('skinIndex', new T.BufferAttribute(q.si.map(x => es[x]), 4)); } const m = q.tur === 'kafa' ? new T.MeshStandardMaterial({ map: k.renk, normalMap: k.nor, roughness: .6 }) : new T.MeshStandardMaterial({ map: k.sac, alphaTest: .35, side: T.DoubleSide, roughness: .8 }); m.color.set(ten); const o = new T.SkinnedMesh(q.g, m); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; o.position.copy(v.vucut.position); o.quaternion.copy(v.vucut.quaternion); o.scale.copy(v.vucut.scale); v.vucut.parent.add(o); o.bind(sk, v.vucut.bindMatrix); return o; });
+}
+export const KAFA = () => kafalar.length;
 export async function oyuncuYukle(ilerle) {
+  const kf = kafaYukle();
   const tl = new T.TextureLoader(), il = new T.ImageLoader(), gl = new GLTFLoader();
   const [j, b, ...r] = await Promise.all([fetch('model/hareket.json').then(r => r.json()), ikili('hareket.bin'), ...[1, 2].map(async i => {
     const [g, bc, bn, hc, hn] = await Promise.all([ikili(`oyuncu${i}.glb`).then(b => gl.parseAsync(b, '')), il.loadAsync(`model/o${i}_body_color.jpg`), tl.loadAsync(`model/o${i}_body_normal.jpg`), tl.loadAsync(`model/o${i}_head_color.jpg`), tl.loadAsync(`model/o${i}_head_normal.jpg`)]); ilerle?.();
     const yz = i === 1 ? await Promise.all([1, 2, 3, 4].map(k => tl.loadAsync(`model/yuz${k}.jpg`))) : []; yz.unshift(hc); for (const t of yz) { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; }
     const sac = i === 2 ? await tl.loadAsync('model/o2_sac.png') : null; hc.colorSpace = T.SRGBColorSpace; if (sac) sac.colorSpace = T.SRGBColorSpace; for (const t of [bn, hc, hn]) t.anisotropy = 4; return { g: g.scene, bc, bn, hc, hn, sac, yz };
   })]);
-  kemik = j.bones; klip = j.clips; veri = new Int16Array(b); adim = 3 + kemik.length * 4; POZ = adim; model = r; for (const k in klip) duzelt(klip[k], /^sut/.test(k) ? [.5, .25, 0] : [.375, .25, .0625]);
+  await kf; kemik = j.bones; klip = j.clips; veri = new Int16Array(b); adim = 3 + kemik.length * 4; POZ = adim; model = r; for (const k in klip) duzelt(klip[k], /^sut/.test(k) ? [.5, .25, 0] : [.375, .25, .0625]);
 }
 
 /* ---- klip örnekleme ---- */
@@ -47,7 +64,7 @@ const koyu = h => { const c = new T.Color(h); return c.r * .3 + c.g * .6 + c.b *
 const rgb = h => '#' + new T.Color(h).getHexString();
 function formaCiz(m, s) {
   const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.drawImage(m.bc, 0, 0, 1024, 1024);
-  g.globalCompositeOperation = 'multiply'; g.fillStyle = s.ten; g.fillRect(0, 0, 1024, 1024); g.globalCompositeOperation = 'source-over';
+  g.globalCompositeOperation = 'multiply'; { const c = new T.Color(s.ten), k = s.kafa && kafalar[s.kafa - 1]; if (k) { const h = c.clone().convertLinearToSRGB(), y = [h.r * k.oran[0], h.g * k.oran[1], h.b * k.oran[2]].map(x => Math.min(255, x * 255 | 0)); g.fillStyle = `rgb(${y})`; } else g.fillStyle = s.ten; } g.fillRect(0, 0, 1024, 1024); g.globalCompositeOperation = 'source-over';
   const { a, b, desen, kaleci } = s, R = (x, y, w, h, f) => { g.fillStyle = f; g.fillRect(x, y, w, h); }, iki = (x, y, w, h, f) => { R(x, y, w, h, f); R(1024 - x - w, y, w, h, f); };
   const alt = i => i === 2 ? 934 : 868, son = alt(s.model);
   // gövde
@@ -70,6 +87,7 @@ function formaCiz(m, s) {
   if (kaleci) { iki(0, 598, 312, 262, a); iki(0, 836, 312, 14, b); iki(0, 850, 214, 174, '#f3f3ef'); iki(0, 850, 214, 26, '#1b1b1f'); iki(0, 930, 214, 12, b); }
   // kumaş dokusu
   const d = g.getImageData(0, 0, 1024, 640); for (let i = 0; i < d.data.length; i += 4) { const n = ((i >> 2) % 2 ^ (i >> 12) % 2) * 5 - 3; d.data[i] += n; d.data[i + 1] += n; d.data[i + 2] += n; } g.putImageData(d, 0, 0);
+  if (s.bant) R(612, 520, 156, 58, s.bant);
   // isim, numara, arma
   const yazi = kaleci ? (koyu(a) ? '#fff' : '#15161a') : desen === 'cubuk' || desen === 'yarim' ? (koyu(a) === koyu(b) ? '#fff' : koyu(a) ? '#fff' : '#15161a') : koyu(a) ? (b === '#ffffff' ? '#fff' : b) : (koyu(b) ? b : '#15161a');
   const kenar = koyu(yazi) ? 'rgba(255,255,255,.85)' : 'rgba(0,0,0,.6)', ay = s.ters ? -1 : 1;
@@ -100,14 +118,14 @@ export class Futbolcu {
       const g = clone(m.g); v = this.govdeler[s.model] = { g, k: {}, mat: {} }; g.scale.setScalar(.01); g.traverse(o => { if (/^Bip01/.test(o.name) && !v.k[o.name]) v.k[o.name] = o; });
       v.mat.vucut = new T.MeshStandardMaterial({ normalMap: m.bn, roughness: .78, normalScale: new T.Vector2(1.25, 1.25) }); v.mat.kafa = new T.MeshStandardMaterial({ map: m.hc, normalMap: m.hn, roughness: .62 });
       if (m.sac) v.mat.sac = new T.MeshStandardMaterial({ map: m.sac, alphaTest: .35, side: T.DoubleSide, roughness: .8 });
-      g.traverse(o => { if (o.isMesh) { o.material = v.mat[o.name] || v.mat.vucut; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } }); this.kok.add(g);
+      g.traverse(o => { if (o.isMesh) { o.material = v.mat[o.name] || v.mat.vucut; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } }); this.kok.add(g); v.asil = []; g.traverse(o => { if (o.isMesh) { if (o.name === 'vucut') v.vucut = o; else v.asil.push(o); } });
       g.updateMatrixWorld(true); const ters = new T.Matrix4().copy(this.kok.matrixWorld).invert(); v.R = {}; v.P = {}; v.L = {};
       for (const n of kemik) { const M = ters.clone().multiply(v.k[n].matrixWorld), p = new V(), q = new Q(), sc = new V(); M.decompose(p, q, sc); v.R[n] = q; v.P[n] = p.multiplyScalar(100); v.L[n] = v.k[n].quaternion.clone(); }
       v.F = []; for (const s of 'LR') for (let i = 0; i < 5; i++) for (const e of ['', '1', '2']) { const o = v.k[`Bip01_${s}_Finger${i}${e}`]; if (o) v.F.push([o, o.quaternion.clone(), s, i, e]); }
       this.v = v; this.ata = null; const at = this.atalar(); v.at = kemik.map(n => at[n] ? kemik.indexOf(at[n]) : -1); v.O = kemik.map((n, i) => v.at[i] < 0 ? new V() : v.P[n].clone().sub(v.P[at[n]]).applyQuaternion(v.R[at[n]].clone().invert())); v.Ri = kemik.map(n => v.R[n].clone().invert());
     }
     for (const k in this.govdeler) this.govdeler[k].g.visible = this.govdeler[k] === v; this.v = v;
-    v.mat.vucut.map?.dispose(); v.mat.vucut.map = formaCiz(m, s); v.mat.vucut.needsUpdate = true; v.mat.kafa.color.set(s.ten); v.mat.kafa.map = m.yz[(s.yuz || 0) % m.yz.length]; if (v.mat.sac) v.mat.sac.color.set(s.ten);
+    v.mat.vucut.map?.dispose(); v.mat.vucut.map = formaCiz(m, s); v.mat.vucut.needsUpdate = true; v.mat.kafa.color.set(s.ten); v.mat.kafa.map = m.yz[(s.yuz || 0) % m.yz.length]; if (v.mat.sac) v.mat.sac.color.set(s.ten); kafaTak(v, s.model === 1 ? s.kafa || 0 : 0, s.ten);
     const b = (s.boy || 181) / 181; this.kok.scale.set(s.ters ? -b : b, b, b); this.boy = b;
   }
   gecis(sure = .25) { this.gec = 0; this.gecSure = sure; this.gt = -1; }
@@ -147,6 +165,7 @@ export class Futbolcu {
     const ih = no.Head, ib = no.Neck, hedef = _x.set(0, 0, 0, 1); // bakış
     if (this.bakHedef) { const h = this.bakHedef, x = (h.x - kok.position.x) * 100 / S, y = (h.y - kok.position.y) * 100 / S, z = (h.z - kok.position.z) * 100 / S; const d = _v1.set((x * ca - z * sa) * ay, y, z * ca + x * sa).sub(C[ih]).normalize(), on = _v2.set(0, 0, 1).applyQuaternion(_w.copy(W[ih]).multiply(Ri[ih])), g = _v3.set(0, 0, 1).applyQuaternion(_w.copy(W[no.Spine2]).multiply(Ri[no.Spine2])); const aci = Math.acos(Math.max(-1, Math.min(1, g.dot(d)))); if (aci < 1.75) { hedef.setFromUnitVectors(on, d); const t = 2 * Math.acos(Math.min(1, Math.abs(hedef.w))); const w = (this.bakW ?? .8) * Math.min(1, .95 / (t || 1)) * (1 - yum(1.25, 1.75, aci)); hedef.slerp(_w.set(0, 0, 0, 1), 1 - w); } }
     this.bakQ.slerp(hedef, 1 - Math.exp(-dt * 7)); if (Math.abs(this.bakQ.w) < .99999) { const n = _w.set(0, 0, 0, 1).slerp(this.bakQ, .4), wn = _q.copy(n).multiply(W[ib]), wh = _r.copy(this.bakQ).multiply(W[ih]); _u.copy(W[at[ib]]).invert().multiply(wn).toArray(p, 3 + ib * 4); _u.copy(wn).invert().multiply(wh).toArray(p, 3 + ih * 4); }
+    if (bedenAyar.acik) bedenCoz(this, p, dt);
   }
   yaz(p) { const k = this.v.k; k.Bip01.position.set(p[0], p[1], p[2]); kemik.forEach((n, i) => { const q = 3 + i * 4; k[n].quaternion.set(p[q], p[q + 1], p[q + 2], p[q + 3]).normalize(); }); }
   klipOyna(ad, t, dt, don, ofs = [0, 0]) { ornekle(ad, t, this.ham, don); this.ham[0] += ofs[0]; this.ham[2] += ofs[1]; this.uygula(this.ham, dt); }
@@ -313,7 +332,7 @@ export const SEVINC = {
 export const UZUNTU = [() => [{ k: 'bekle', s: 1.5, gec: .35, ust: iki('bas', .35) }, { poz: dizCok, s: 4, gec: .25 }], () => [{ poz: dizCok, s: 4.5, gec: .3 }], () => [{ k: 'uzgun', s: 3.8, gec: .4, ust: iki('bas', .5) }]];
 export const KALECI = { kurtardi: [() => [{ k: 'sicra', a: .62, s: 1.35, gec: .3, yon: 0, ust: tek('yumruk', .2, .95) }, { k: 'bekle', s: 3, gec: .3, yon: 0, ust: iki('guc', .25) }], () => [{ k: 'bekle', s: 1.7, gec: .35, yon: 0, ust: tek('yumruk', .1, 1.6, 9) }, { k: 'sevinc2', s: 3, gec: .3, yon: 0 }], () => [{ k: 'sevinc2', s: 4, gec: .3, yon: 0 }]], yedi: [() => [{ k: 'uzgun', s: 6, gec: .4 }], () => [{ k: 'bekle', s: 6, gec: .4, ust: iki('bas', .5) }]] };
 
-const hizi = ad => { const c = klip[ad]; if (!c.v) { const i = c.o, e = c.o + (c.n - 1) * adim; c.v = Math.hypot(veri[e] - veri[i], veri[e + 2] - veri[i + 2]) / 20 / ((c.n - 1) / 30) / 100; } return c.v; };
+export const hizi = ad => { const c = klip[ad]; if (!c.v) { const i = c.o, e = c.o + (c.n - 1) * adim; c.v = Math.hypot(veri[e] - veri[i], veri[e + 2] - veri[i + 2]) / 20 / ((c.n - 1) / 30) / 100; } return c.v; };
 /* ---- golü atana koşan takım arkadaşı ---- */
 export class Arkadas extends Futbolcu {
   gel(x, z, gecik, yan) { this.kok.position.set(x, 0, z); Object.assign(this, { bekleme: gecik, yan, hal: 'kos', t: Math.random(), aktif: true, dz: null, gec: 1 }); this.kok.visible = false; }

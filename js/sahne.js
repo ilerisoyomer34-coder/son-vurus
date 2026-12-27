@@ -103,6 +103,7 @@ const yaprak = new T.Mesh(yaprakG, yaprakMat); yaprak.frustumCulled = false; sah
 /* ---------- STADYUM ---------- */
 export const stad = new T.Group(); sahne.add(stad);
 let projektor;
+const GENIS = 1.13; // yan tribünler korner köşesini kapatmasın
 export async function stadyumYukle() {
   const g = await new GLTFLoader().parseAsync(await ikili('stadyum.glb'), '');
   g.scene.traverse(o => {
@@ -111,7 +112,7 @@ export async function stadyumYukle() {
     if (o.name === 'Floodlight_glass') { projektor = o.material = new T.MeshBasicMaterial({ color: 0xffffff }); }
     if (o.name === 'Weathered_pale_concrete') o.material.color.set(0x5a5f68);
   });
-  stad.add(g.scene); stad.updateMatrixWorld(true);
+  g.scene.scale.x *= GENIS; stad.add(g.scene); stad.updateMatrixWorld(true);
   g.scene.traverse(o => { // modelin kendi kale destekleri bizim kaleyle çakışmasın
     if (o.name !== 'White_painted_tubular_steel') return; const p = o.geometry.attributes.position, x = o.geometry.index, v = new T.Vector3(), ic = i => { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); return Math.abs(v.x) < 4.6 && v.z < .6 && v.z > -3.4 && v.y < 3.2; }, y = [], n = x ? x.count : p.count;
     for (let i = 0; i < n; i += 3) { const q = [0, 1, 2].map(k => x ? x.getX(i + k) : i + k); if (!q.every(ic)) y.push(...q); } o.geometry.setIndex(y);
@@ -133,7 +134,7 @@ export async function taraftarYukle() {
   const b = new Int16Array(await ikili('koltuk.bin')), n = b.length / 3 | 0, tl = new T.TextureLoader();
   const [d, m] = await Promise.all(['model/taraftar.png', 'model/taraftar_m.png'].map(u => tl.loadAsync(u)));
   d.colorSpace = T.SRGBColorSpace; for (const t of [d, m]) { t.anisotropy = 4; t.generateMipmaps = true; }
-  const p = new Float32Array(n * 4); for (let i = 0; i < n; i++) { p[i * 4] = b[i * 3] / 100; p[i * 4 + 1] = b[i * 3 + 1] / 100; p[i * 4 + 2] = b[i * 3 + 2] / 100; p[i * 4 + 3] = Math.random(); }
+  const p = new Float32Array(n * 4); for (let i = 0; i < n; i++) { p[i * 4] = b[i * 3] / 100 * GENIS; p[i * 4 + 1] = b[i * 3 + 1] / 100; p[i * 4 + 2] = b[i * 3 + 2] / 100; p[i * 4 + 3] = Math.random(); }
   const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([-.57, 0, 0, .57, 0, 0, .57, 2.28, 0, -.57, 2.28, 0]), 3));
   g.setAttribute('uv', new T.BufferAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2)); g.setIndex([0, 1, 2, 0, 2, 3]);
   g.setAttribute('yer', new T.InstancedBufferAttribute(p, 4)); g.instanceCount = n;
